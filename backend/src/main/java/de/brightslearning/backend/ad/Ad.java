@@ -17,4 +17,5 @@ public class Ad {
     private String image;
     private Integer listing_id;
 
+
 }
