@@ -8,7 +8,7 @@ import java.sql.Timestamp;
 @AllArgsConstructor //TODO id ausschließen
 @Getter //TODO nur notwendige Getter und Setter
 @Setter
-public class Messages {
+public class Message {
 
     private Integer id;
     private Integer listingId;
@@ -20,7 +20,7 @@ public class Messages {
 
     @Override
     public String toString() {
-        return "Messages{" +
+        return "Message{" +
                 "id=" + id +
                 ", listingId=" + listingId +
                 ", senderId=" + senderId +
