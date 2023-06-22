@@ -11,7 +11,7 @@ import java.util.List;
 @AllArgsConstructor
 public class PictureService {
     List<Picture> fakePictureList;
-    private PictureService pictureService;
+
 
     @PostConstruct
     public void setup(){
