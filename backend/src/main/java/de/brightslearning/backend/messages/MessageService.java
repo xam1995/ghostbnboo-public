@@ -14,9 +14,9 @@ public class MessageService {
 
     @PostConstruct
     private void setup() {
-        fakeMessage = List.of(
+        fakeMessage = new ArrayList<>(List.of(
         new Message(1, 2, 3, 4, "HuBuhhh!", timestamp),
-        new Message(11, 12, 13, 14, "HuBuhhh, HuiBuhh!", timestamp));
+        new Message(11, 12, 13, 14, "HuBuhhh, HuiBuhh!", timestamp)));
 
     }
 
