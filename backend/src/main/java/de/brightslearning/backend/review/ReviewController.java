@@ -29,7 +29,7 @@ public class ReviewController {
     }
 
     @PutMapping("/api/reviews/{id}")
-    public Review updateReview(@RequestBody Review updatedReview, @PathVariable(name = "id") String id){
+    public Review updateReview(@RequestBody Review updatedReview, @PathVariable(name = "id") Integer id){
         return updatedReview;
     }
 
