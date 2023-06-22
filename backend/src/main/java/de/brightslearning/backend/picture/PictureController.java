@@ -1,5 +1,7 @@
 package de.brightslearning.backend.picture;
 
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -7,34 +9,44 @@ import java.util.List;
 
 @RestController
 public class PictureController {
+
+    private PictureService pictureService;
+
+
+    @Autowired
+    public PictureController(PictureService pictureService) {
+        this.pictureService = pictureService;
+
+    }
+
+
+
+
     @GetMapping("/api/pictures")
     public List<Picture> showPictures(){
-        return new ArrayList<>(List.of(
-             new Picture(1, 1, "1234", 1),
-             new Picture(1,1,"2334", 2)
-        ));
+        return this.pictureService.findAll();
     }
 
 
     @GetMapping("/api/pictures/{id}")
     public Picture showPicture(@PathVariable(name="id") Integer id){
-        return new Picture(1, 1, "1234", 1);
+        return this.pictureService.findById(id);
     }
 
     @PostMapping("/api/pictures")
     public Picture postPicture(@RequestBody Picture newPicture){
-        return newPicture;
+        return this.pictureService.savePicture(newPicture);
     }
 
      @PutMapping("/api/pictures/{id}")
     public Picture updatePicture(@RequestBody Picture updatedPicture, @PathVariable(name = "id") Integer id){
-        return updatedPicture;
+        return this.pictureService.savePicture(updatedPicture);
      }
 
      @DeleteMapping("/api/pictures/{id}")
     public Picture deletePicture(@PathVariable(name="id") Integer id){
-        Picture deletablePicture=new Picture(3, 1, "589", 3);
-        return deletablePicture;
+
+        return this.pictureService.deletePicture(id-1);
      }
 
 
