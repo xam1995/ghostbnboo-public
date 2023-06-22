@@ -42,9 +42,3 @@ public class ListingController {
 }
 
 
-//
-//    @PostMapping("/api/guestbook")
-//    public EntryDTO write(@RequestBody EntryDTO entryDTO) {
-//        Entry entry = entryRepository.save(new Entry(entryDTO.getName(), entryDTO.getText()));
-//        return new EntryDTO(entry.getName(), entry.getText());  // ???
-//    }
