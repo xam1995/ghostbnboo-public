@@ -1,70 +1,54 @@
 package de.brightslearning.backend.messages;
 
-import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.sql.Timestamp;
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 public class MessageController {
 
-    List<Message> messageList = new ArrayList<>();
+    private MessageService messageService;
 
-    Timestamp timestamp = Timestamp.valueOf("2022-01-01 00:00:00");
-
-    @PostConstruct
-    public List<Message> messagesList() {
-
-        messageList.add(new Message(1, 2, 3, 4, "HuBuhhh!", timestamp));
-        messageList.add(new Message(11, 12, 13, 14, "HuBuhhh, HuiBuhh!", timestamp));
-        return messageList;
-
+    @Autowired
+    public MessageController(MessageService messageService) {
+        this.messageService = messageService;
     }
+
 
     @GetMapping("/api/messages")
     public List<Message> getMessagesList() {
-        return messageList;
+        return messageService.findAll();
     }
+
 
     @GetMapping("/api/messages/{id}")
     public Message getMessage(@PathVariable Integer id) {
-        Message singleMessage = new Message(123, 1232, 1233, 1234, "HuBuhhh!", timestamp);
-        return singleMessage;
+        return messageService.findById(id);
     }
 
     @GetMapping("/api/messages/{user_id}")
     public List<Message> getMessageFromOneUser(@PathVariable Integer user_id) {
-        return messageList;
+        return messageService.findByUserId(user_id);
     }
 
     @PostMapping("/api/messages")
     public Message createMessage(@RequestBody Message newMessage) {
-        messageList.add(newMessage);
-        return newMessage;
+        return messageService.save(newMessage);
     }
 
     @PutMapping("/api/messages/{id}")
-    public Message updateMessages(@PathVariable Integer id, @RequestBody Message updatedMessages) {
-        for (int i = 0; i < messageList.size(); i++) {
-            Message message = messageList.get(i);
-            if (message.getId().equals(id)) {
-                message.setMessageText(updatedMessages.getMessageText());
-                return message;
-            }
-        }
-        return null;
+    public Message updateMessages(@PathVariable Integer id, @RequestBody Message updatedMessage) {
+        return messageService.save(updatedMessage);
     }
 
     @DeleteMapping("/api/messages/{id}")
     public Message deleteMessage(@PathVariable Integer id) {
-        Message messageDeleted = new Message(100, 200, 300, 400, "Deleted!", timestamp);
-        return messageDeleted;
+        return messageService.delete(id);
     }
 
     @DeleteMapping("/api/messages/{user_id}")
     public List<Message> deleteMessagesFromUser(@PathVariable Integer user_id) {
-        return messageList;
+        return messageService.deleteAll(user_id);
     }
 }
