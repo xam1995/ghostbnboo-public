@@ -1,43 +1,43 @@
 package de.brightslearning.backend.listing;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 public class ListingController {
 
+    private ListingService listingService;
+
+    @Autowired
+    public ListingController(ListingService listingService) {
+        this.listingService = listingService;
+    }
+
     @GetMapping("/api/listings")
     public List<Listing> showListing(){
-        List<Listing> response = new ArrayList<>(List.of(
-                new Listing(42, "Hauptstr.1", "Titel", "Irgendeine Beschreibung", "img-link", 56),
-                new Listing(42, "Hauptstr.1", "Titel", "Irgendeine Beschreibung", "img-link", 56)
-        ));
-        return response;
+        return listingService.findAll();
     }
 
     @GetMapping("/api/listings/{id}")
     public Listing showListingFromId(@PathVariable Integer id){
-        Listing listing = new Listing(42, "Hauptstr.1", "Titel", "Irgenadfsdgsdfgdf", "img-link", 56);
-        return listing;
+        return listingService.findyById(id);
     }
 
     @PostMapping("/api/listings")
     public Listing createListing(@RequestBody Listing newListing){
-        return newListing;
+        return listingService.save(newListing);
     }
 
     @DeleteMapping("/api/listings/{id}")
     public Listing deleteListing(@PathVariable Integer id){
-        Listing listingDelete = new Listing(42, "Hauptstr.1", "Titel", "Ifdgddf", "img-link", 56);
-        return listingDelete;
+        return listingService.delete(id);
     }
 
     @PutMapping("/api/listing/{id}")
     public Listing updateListing(@PathVariable Integer id, @RequestBody Listing updatedListing){
         updatedListing.setDescription("UPDATED YA");
-        return updatedListing;
+        return listingService.save(updatedListing);
     }
 }
 

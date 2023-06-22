@@ -1,41 +1,43 @@
 package de.brightslearning.backend.ad;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 public class AdController {
-    @GetMapping("/api/ads/{id}")
-    public Ad showAd(@PathVariable Integer id){
-        Ad ad = new Ad(4, "Titöl", "Beschreibung", "img-link", 51);
-        return ad;
+
+    private AdService adService;
+
+    @Autowired
+    public AdController(AdService adService) {
+        this.adService = adService;
     }
 
     @GetMapping("/api/ads/{id}")
-    public List<Ad> showAdList(@PathVariable Integer id){
-        List<Ad> response = new ArrayList<>(List.of(
-                new Ad(2, "blabla", "hkjhrsfuih", "imglink", 50),
-                new Ad(3, "dsfsf", "sdfsfr", "ahjjjrdb", 51)
-        ));
-        return response;
+    public Ad showAd(@PathVariable Integer id){
+        return adService.findyById(id);
+    }
+
+    @GetMapping("/api/ads/{listingId}")
+    public List<Ad> showAdList(@PathVariable Integer listingId){
+        return adService.findAll();
     }
 
     @PostMapping("/api/ads")
     public Ad createAd(@RequestBody Ad ad){
-        return ad;
+        return adService.save(ad);
     }
 
     @DeleteMapping("/api/ads/{id}")
     public Ad deleteAd(@PathVariable Integer id){
-        Ad deleteAd = new Ad(99, "vkajhd", "sdfsdfg", "sdfsdf", 55);
-        return deleteAd;
+        return adService.delete(id);
     }
 
     @PutMapping("/api/ads/{id}")
     public Ad updateAd(@PathVariable Integer id, @RequestBody Ad updatedAd){
         updatedAd.setDescription("UPDATED! MUCH WOW");
-        return updatedAd;
+        return adService.save(updatedAd);
     }
 
 }
