@@ -13,10 +13,10 @@ public class ReviewService {
 
     @PostConstruct
     private void setup() {
-        fakeReviews = List.of(
+        fakeReviews = new ArrayList<>(List.of(
                 new Review(1, "Hello", 5, "I love it", 1, 1, false),
                 new Review(2, "Hello2", 5, "I love it2", 1, 1, false)
-        );
+        ));
     }
 
     public List<Review> findAll() {
