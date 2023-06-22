@@ -46,7 +46,7 @@ public class PictureController {
      @DeleteMapping("/api/pictures/{id}")
     public Picture deletePicture(@PathVariable(name="id") Integer id){
 
-        return this.pictureService.deletePicture(id-1);
+        return this.pictureService.deletePicture(id);
      }
 
 

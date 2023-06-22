@@ -43,7 +43,7 @@ public class UserController {
     @DeleteMapping("/api/users/{id}")
     public User deleteUser(@PathVariable Integer id){
 
-        return userService.deleteUser(id-1);
+        return userService.deleteUser(id);
     }
 
 }
