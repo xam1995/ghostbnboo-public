@@ -1,0 +1,15 @@
+import { Injectable } from '@angular/core';
+import {HttpClient} from "@angular/common/http";
+import {Review} from "../../models/review";
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ReviewService {
+
+  constructor(public http: HttpClient) { }
+
+  findAll() {
+    this.http.get<Review[]>('/api/reviews');
+  }
+}
