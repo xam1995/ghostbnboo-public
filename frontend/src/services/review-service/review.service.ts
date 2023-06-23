@@ -10,6 +10,6 @@ export class ReviewService {
   constructor(public http: HttpClient) { }
 
   findAll() {
-    this.http.get<Review[]>('/api/reviews');
+    return this.http.get<Review[]>('/api/reviews');
   }
 }
