@@ -16,7 +16,7 @@ public class AdController {
 
     @GetMapping("/api/ads/{id}")
     public Ad showAd(@PathVariable Integer id){
-        return adService.findyById(id);
+        return adService.findById(id);
     }
 
     @GetMapping("/api/ads/l/{listingId}")

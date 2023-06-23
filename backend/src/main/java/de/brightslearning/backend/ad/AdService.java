@@ -22,7 +22,7 @@ public class AdService {
         return this.ads;
     }
 
-    public Ad findyById(Integer id){
+    public Ad findById(Integer id){
         for(Ad ad: this.ads){
             if(ad.getId().equals(id)){
                 return ad;
