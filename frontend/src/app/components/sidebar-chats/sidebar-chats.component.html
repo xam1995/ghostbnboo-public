@@ -1,1 +1,45 @@
-<p>sidebar-chats works!</p>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sidebar-Chat</title>
+  <style>
+    body {
+      display: flex;
+    }
+
+    #sidebar {
+      width: 33.33%;
+      height: 100vh;
+      background-color: lightgray;
+      padding: 20px;
+    }
+
+    #chat-window {
+      height: 80%;
+      overflow: scroll;
+      border: 1px solid gray;
+      padding: 10px;
+    }
+
+    #message-input {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+<div id="sidebar">
+  <h2>Chat-Verlauf</h2>
+  <div id="chat-window">
+    <p>Suggerierte Nachricht 1</p>
+    <p>Suggerierte Nachricht 2</p>
+    <p>Suggerierte Nachricht 3</p>
+  </div>
+  <form>
+    <input type="text" id="message-input">
+    <button type="button" id="send-button">Senden</button>
+  </form>
+</div>
+</body>
+</html>
+
+
