@@ -1,6 +1,8 @@
 import {Component, OnInit} from '@angular/core';
-import {HttpClient} from "@angular/common/http";
-import {Listing} from "../models/listing";
+import {ReviewService} from "../services/review-service/review.service";
+import {Review} from "../models/review";
+import {Ad} from "../models/ad";
+import {AdService} from "../services/ad-service/ad.service";
 
 @Component({
   selector: 'app-root',
@@ -9,16 +11,31 @@ import {Listing} from "../models/listing";
 })
 export class AppComponent implements OnInit {
   title = 'frontend';
-  listings: Listing[] = [
-    {title: "Geistervilla", id: 1, description: "bla bla", address:"Gruselstraße 3", image: "http://linkToImage", user_id:1},
-  ];
+  reviews: Review[] = [];
+  testReview: Review = {} as Review;
+  postReview: Review = {} as Review;
+  testAd: Ad = {} as Ad;
+  postAd: Ad = {} as Ad;
 
-  constructor(private http: HttpClient) {
+  ads: Ad[] = [];
+
+  constructor(private reviewService: ReviewService, private adService: AdService) {
 
   }
 
   ngOnInit(): void {
-    this.http.get<Listing[]>('api/listings').subscribe(resultFromHttpRequest => this.listings = resultFromHttpRequest)
+    this.reviewService.findAll().subscribe(data => this.reviews = data);
+
+    this.reviewService.findById(1).subscribe(data => this.testReview = data);
+
+    this.postReview.title = 'Hellur';
+    this.reviewService.save(this.postReview).subscribe(data => this.postReview = data);
+
+    this.adService.findAll(1).subscribe(data => this.ads = data);
+    this.adService.findById(45).subscribe(data => this.testAd = data);
+
+    this.postAd.title = "123456dfsf"
+    this.adService.save(this.postAd);
   }
 }
 

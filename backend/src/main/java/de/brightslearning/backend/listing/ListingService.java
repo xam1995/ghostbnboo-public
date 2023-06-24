@@ -13,9 +13,9 @@ public class ListingService {
     //###
     @PostConstruct
     private void generateData(){
-        this.listings.add(new Listing(55, "hjkasd", "tiuhaksd", "akhsf", "imglink", 43));
-        this.listings.add(new Listing(56, "affs", "ggggggg", "xxxxxxxxxx", "imglink", 43));
-        this.listings.add(new Listing(57, "gggadd", "sssssss", "yyyyyyy", "imglink", 43));
+        this.listings.add(new Listing(1, "1313 Specter Street, Phantomville, Sleepy Hollow", "Ghostly Manor Escape", "akhsf", "https://media.istockphoto.com/id/155382004/photo/old-castle.jpg?s=612x612&w=0&k=20&c=bPwnSxbhHhF1q_OwfZAe_75rSDTlObvUA5pZpb3guuE=", 1, 90));
+        this.listings.add(new Listing(2, "666 Cauldron Lane, Hexwood Village, Salem", "Witch's Cottage Getaway", "xxxxxxxxxx", "https://as1.ftcdn.net/v2/jpg/05/31/52/44/1000_F_531524449_4T5wtiDrdIYDlud9Hk0YRoRVquWiq3h5.jpg", 1, 125));
+        this.listings.add(new Listing(3, "gggadd", "Pumpkin Patch Hideaway", "yyyyyyy", "https://i.ytimg.com/vi/AGukR-5uoOw/maxresdefault.jpg", 1, 70));
     }
 
     //###

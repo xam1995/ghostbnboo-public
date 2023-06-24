@@ -4,5 +4,6 @@ export interface Listing {
   title: string;
   description: string;
   image: string;
-  user_id: number;
+  userId: number;
+  price: number;
 }

@@ -16,6 +16,7 @@ public class Listing {
     private String title;
     private String description;
     private String image;
-    private Integer user_id;
+    private Integer userId;
+    private Integer price;
 }
 
