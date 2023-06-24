@@ -29,6 +29,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { LogoutComponent } from './pages/logout/logout.component';
 import { ReviewComponent } from './pages/review/review.component';
 import { ListingFormComponent } from './pages/listing-form/listing-form.component';
+import { FooterComponent } from './components/footer/footer.component';
 
 @NgModule({
   declarations: [
@@ -56,7 +57,8 @@ import { ListingFormComponent } from './pages/listing-form/listing-form.componen
     LoginComponent,
     LogoutComponent,
     ReviewComponent,
-    ListingFormComponent
+    ListingFormComponent,
+    FooterComponent
   ],
     imports: [
         BrowserModule,
