@@ -1,8 +1,10 @@
 package de.brightslearning.backend.review;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,10 +19,20 @@ public class Review {
     @Id
     @GeneratedValue
     private Integer id;
+    @NotNull
+    @Size(max = 50)
     private String title;
+    @NotNull
+    @Min(value = 1)
+    @Max(value = 5)
     private Integer rating;
+    @NotNull
+    @Size(max = 500)
     private String comment;
+    @NotNull
     private Integer listingId;
+    @NotNull
+    @Column(unique = true)
     private Integer userId;
     private Boolean isEdited;
 }

@@ -3,7 +3,11 @@ package de.brightslearning.backend.messages;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Size;
 import lombok.*;
+
 
 
 import java.sql.Timestamp;
@@ -17,10 +21,17 @@ public class Message  {
     @Id
     @GeneratedValue
     private Integer id;
+    @NotNull
     private Integer listingId;
+    @NotNull
     private Integer senderId;
+    @NotNull
     private Integer receiverId;
+    @NotNull
+    @Size(max = 1000)
     private String messageText;
+    @NotNull
+    @PastOrPresent
     private Timestamp timestamp;
 
 
