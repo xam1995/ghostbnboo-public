@@ -15,7 +15,6 @@ public class Ad {
     private String title;
     private String description;
     private String image;
-    private Integer listing_id;
-
+    private Integer listingId;
 
 }

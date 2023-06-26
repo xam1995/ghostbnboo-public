@@ -14,7 +14,7 @@ public class Review {
     private String title;
     private Integer rating;
     private String comment;
-    private Integer listing_id;
-    private Integer user_id;
+    private Integer listingId;
+    private Integer userId;
     private Boolean isEdited;
 }
