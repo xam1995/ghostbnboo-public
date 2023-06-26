@@ -27,9 +27,9 @@ public class MessageController {
         return messageService.findById(id);
     }
 
-    @GetMapping("/api/messages/u/{user_id}")
-    public List<Message> getMessageFromOneUser(@PathVariable Integer user_id) {
-        return messageService.findByUserId(user_id);
+    @GetMapping("/api/messages/u/{userId}")
+    public List<Message> getMessageFromOneUser(@PathVariable Integer userId) {
+        return messageService.findByUserId(userId);
     }
 
     @PostMapping("/api/messages")
@@ -47,8 +47,8 @@ public class MessageController {
         return messageService.delete(id);
     }
 
-    @DeleteMapping("/api/messages/u/{user_id}")
-    public List<Message> deleteMessagesFromUser(@PathVariable Integer user_id) {
-        return messageService.deleteAll(user_id);
+    @DeleteMapping("/api/messages/u/{userId}")
+    public List<Message> deleteMessagesFromUser(@PathVariable Integer userId) {
+        return messageService.deleteAll(userId);
     }
 }

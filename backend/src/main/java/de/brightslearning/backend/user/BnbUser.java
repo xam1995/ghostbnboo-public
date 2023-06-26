@@ -1,7 +1,5 @@
 package de.brightslearning.backend.user;
 
-import com.fasterxml.jackson.annotation.JsonTypeId;
-
 import lombok.*;
 
 
@@ -10,7 +8,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 //@RequiredArgsConstructor TODO: bei Lust und Laune nachsehen
-public class User {
+public class BnbUser {
 
     private Integer id;
     private String firstName;
@@ -23,7 +21,7 @@ public class User {
 
 
     //constructor without id
-    public User(String firstName, String lastName, String mail, String password, boolean isHost, String profileText, String picture) {
+    public BnbUser(String firstName, String lastName, String mail, String password, boolean isHost, String profileText, String picture) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.mail = mail;
@@ -35,7 +33,7 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{" +
+        return "BnbUser{" +
                 "id=" + id +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +

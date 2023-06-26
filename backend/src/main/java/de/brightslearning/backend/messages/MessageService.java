@@ -28,7 +28,7 @@ public class MessageService {
         return fakeMessage.get(id - 1);
     }
 
-    public List<Message> findByUserId(Integer user_id) {
+    public List<Message> findByUserId(Integer userId) {
         return fakeMessage;
     }
 
@@ -48,7 +48,7 @@ public class MessageService {
         return deletedMessage;
     }
 
-    public List<Message> deleteAll(Integer user_id) {
+    public List<Message> deleteAll(Integer userId) {
         return fakeMessage;
     }
 }
