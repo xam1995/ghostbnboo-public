@@ -25,5 +25,18 @@ public class Listing {
     private Integer userId;
     private Integer price;
 
+
+    @Override
+    public String toString() {
+        return "Listing{" +
+                "id=" + id +
+                ", address='" + address + '\'' +
+                ", title='" + title + '\'' +
+                ", description='" + description + '\'' +
+                ", image='" + image + '\'' +
+                ", userId=" + userId +
+                ", price=" + price +
+                '}';
+    }
 }
 
