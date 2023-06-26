@@ -1,15 +1,21 @@
 package de.brightslearning.backend.messages;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import lombok.*;
+
 
 import java.sql.Timestamp;
 
 @NoArgsConstructor
-@AllArgsConstructor //TODO id ausschließen
+@AllArgsConstructor
 @Getter //TODO nur notwendige Getter und Setter
 @Setter
-public class Message {
-
+@Entity
+public class Message  {
+    @Id
+    @GeneratedValue
     private Integer id;
     private Integer listingId;
     private Integer senderId;

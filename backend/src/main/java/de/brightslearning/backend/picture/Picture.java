@@ -1,6 +1,9 @@
 package de.brightslearning.backend.picture;
 
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -10,8 +13,10 @@ import lombok.Setter;
 @Setter //TODO: nur notwendige getter und setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
 public class Picture {
-
+    @Id
+    @GeneratedValue
     private Integer id;
     private Integer listingId;
     private String url;
