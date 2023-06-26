@@ -1,5 +1,8 @@
 package de.brightslearning.backend.user;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import lombok.*;
 
 
@@ -8,8 +11,10 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 //@RequiredArgsConstructor TODO: bei Lust und Laune nachsehen
+@Entity
 public class BnbUser {
-
+    @Id
+    @GeneratedValue
     private Integer id;
     private String firstName;
     private String lastName;
