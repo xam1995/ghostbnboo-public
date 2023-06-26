@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import lombok.*;
+import jakarta.validation.constraints.*;
+import org.hibernate.validator.constraints.URL;
 
 
 @Getter //TODO: nur benötigte Getter und Setter
@@ -16,12 +18,32 @@ public class BnbUser {
     @Id
     @GeneratedValue
     private Integer id;
+
+    @NotBlank
+    @Size(max = 100)
+    @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
     private String firstName;
+
+    @NotBlank
+    @Size(max = 100)
+    @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
     private String lastName;
+
+    @NotBlank
+    @Email
     private String mail;
+
+    @NotBlank
+    @Size(min=5, max=20, message = "Password must be between 5 and 20 characters long")
+    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).*$", message = "Password must contain at least one lowercase letter, one uppercase letter, and one digit")
     private String password;
+
     private boolean isHost;
+
+    @Size(max=3000, message = "maximum length = 3000 characters")
     private String profileText;
+
+    @URL(message = "invalid URL")
     private String picture;
 
 
