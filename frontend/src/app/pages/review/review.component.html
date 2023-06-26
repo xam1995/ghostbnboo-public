@@ -1,1 +1,4 @@
-<p>review works!</p>
+review works
+<div style="display: flex; flex-wrap: wrap; flex-direction: row; justify-content: space-evenly">
+  <app-review-display *ngFor="let review_item of reviews" [review]="review_item" ></app-review-display>
+</div>

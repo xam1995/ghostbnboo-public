@@ -16,7 +16,7 @@ public class UserService {
         User fakeHost = new User(1, "Leonie",
                 "Bonjour", "hello@gmx.de",
                 "password", true,
-                "come in and find out", "ljlk");
+                "kikerikiii", "ljlk");
 
         User fakeGuest = new User(2, "Baguette",
                 "Bonjour", "hello@gmx.de",

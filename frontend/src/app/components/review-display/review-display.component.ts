@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, Input} from '@angular/core';
+import {Review} from "../../../models/review";
 
 @Component({
   selector: 'app-review-display',
@@ -6,5 +7,7 @@ import { Component } from '@angular/core';
   styleUrls: ['./review-display.component.css']
 })
 export class ReviewDisplayComponent {
+  @Input()
+  review: Review = {} as Review
 
 }
