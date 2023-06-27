@@ -1,7 +1,26 @@
-<ul style="display: flex; list-style: none; justify-content: space-evenly; align-items: center;">
-  <li><a routerLink="/">Home</a></li>
-  <li><a routerLink="/register">Register</a></li>
-  <li><a routerLink="/login">Login</a></li>
-  <li><a routerLink="/profile">Profile</a></li>
-  <li><a routerLink="/chat">Chat</a></li>
-</ul>
+<nav class="navbar navbar-expand-lg navbar-dark bg-advanced-dark border-secondary border-bottom">
+  <div class="container mx-5">
+    <img alt="ghostbnboologo" src="assets/images/ghostbnboologo.PNG" class="navbar-brand" height="60" routerLink="/">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a routerLink="/listings" class="nav-link">Haunted Homes</a>
+
+        <li class="nav-item dropdown">
+          <button class="btn bg-advanced-dark text-white" data-bs-toggle="dropdown" aria-expanded="false">
+            <mat-icon fontIcon="person_outline_icon"></mat-icon>
+          </button>
+          <div class="dropdown-menu dropdown-menu-dark">
+            <a routerLink="/register" class="dropdown-item">Signup</a>
+            <a routerLink="/login" class="dropdown-item">Login</a>
+            <a routerLink="/profile/1" class="dropdown-item"> Profile</a>
+            <a routerLink="/chat" class="dropdown-item">Chat</a>
+          </div>
+        </li>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,15 +1,30 @@
-<h2>Login</h2>
-<form>
-  <div>
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="username" required>
+<h2 class="text-coral text-uppercase mb-4">Login</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label class="mb-2" for="email">Email:</label>
+    <input type="text" id="email" formControlName="email" placeholder="casper@ghostmail.com" name="email"
+           class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="email?.touched && email?.invalid" class="alert alert-danger">
+      Required.
+    </div>
+    <div *ngIf="email?.touched && email?.errors?.['email']" class="alert alert-danger">
+      Must be valid email.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="mb-2" for="password">Password:</label>
+    <input type="password" formControlName="password" placeholder="Bloodymary74!" id="password" name="password"
+           class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="password?.touched && password?.invalid" class="alert alert-danger">
+      Required.
+    </div>
+    <div *ngIf="password?.touched && password?.errors?.['minlength']" class="alert alert-danger">
+      Minimum length is {{password?.errors?.['minlength']?.requiredLength}} characters.
+    </div>
   </div>
   <div>
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="password" required>
-  </div>
-  <div>
-    <input type="submit" value="Login">
+    <button type="submit" class="btn bg-coral w-100">Ascend</button>
   </div>
 </form>
 
+<app-spooky-ai *ngIf="hauntFactor > 0.5" [method]="ghostReply"></app-spooky-ai>

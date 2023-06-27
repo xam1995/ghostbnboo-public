@@ -5,15 +5,26 @@ import {ErrorComponent} from "./pages/error/error.component";
 import {LoginComponent} from "./pages/login/login.component";
 import {RegistrationComponent} from "./pages/registration/registration.component";
 import {ProfileComponent} from "./pages/profile/profile.component";
-import {ReviewComponent} from "./pages/review/review.component";
 import {ChatComponent} from "./pages/chat/chat.component";
+import {ListingComponent} from "./pages/listing/listing.component";
+import {ListingsComponent} from "./pages/listings/listings.component";
+import {LogoutComponent} from "./pages/logout/logout.component";
+import {ListingFormComponent} from "./pages/listing-form/listing-form.component";
+import {SignupSuccessComponent} from "./pages/signup-success/signup-success.component";
+import {ProfileEditComponent} from "./pages/profile-edit/profile-edit.component";
 
 const routes: Routes = [
   {path: "", component: HomeComponent},
   {path: "login", component: LoginComponent},
+  {path: "logout", component: LogoutComponent},
   {path: "register", component: RegistrationComponent},
-  {path: "profile", component: ProfileComponent},
-  {path: "review", component: ReviewComponent},
+  {path: "listings", component: ListingsComponent},
+  {path: "listing/:id", component: ListingComponent},
+  {path: "listing/edit/:id", component: ListingFormComponent},
+  {path: "listing/new", component: ListingFormComponent},
+  {path: "signupsuccess", component: SignupSuccessComponent},
+  {path: "profile/:id", component: ProfileComponent},
+  {path: "profile/edit/:id", component: ProfileEditComponent},
   {path: "chat", component: ChatComponent},
   {path: "**", component: ErrorComponent}
 ];

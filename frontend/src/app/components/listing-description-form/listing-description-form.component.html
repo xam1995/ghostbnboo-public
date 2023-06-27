@@ -1,25 +1,32 @@
-<p>Write a spooky listing description</p>
+<h1 class="text-uppercase mb-4 text-center text-coral">Add or update haunted home</h1>
+<form class="w-100">
 
-<form>
-  <label>Address</label>
-  <input type="text">
+  <div class="mb-3">
+    <label class="mb-2" for="title">Title:</label>
+    <input type="text" id="title" name="title" class="form-control bg-secondary border-secondary text-white-50">
+  </div>
 
-<div>
-  <label>title</label>
-  <input type="text">
-</div>
-<div>
-  <label>description Text is here</label>
-  <input type="text">
-</div>
-<div>
-  <label>Picture Url</label>
-  <input type="text">
-</div>
-<div>
-  <label>price</label>
-  <input type="number">
-</div>
-  <button type="submit">Submit</button>
+  <div class="mb-3">
+    <label class="mb-2" for="address">Address:</label>
+    <input type="text" id="address" name="address" class="form-control bg-secondary border-secondary text-white-50">
+  </div>
+
+  <div class="mb-3">
+    <label class="mb-2" for="description">Description:</label>
+    <input type="text" id="description"  name="description" class="form-control bg-secondary border-secondary text-white-50">
+  </div>
+
+  <div class="mb-3">
+    <label class="mb-2" for="pictureurl">Picture URL:</label>
+    <input type="password" id="pictureurl" name="pictureurl" class="form-control bg-secondary border-secondary text-white-50">
+  </div>
+
+  <div class="mb-3">
+    <label class="mb-2" for="price">Price per night in 🕸:</label>
+    <input type="number" id="price" name="price" class="form-control bg-secondary border-secondary text-white-50">
+  </div>
+
+  <button type="submit" id="submit" class="btn text-uppercase text-white w-100 bg-coral mt-4">Confirm Haunting</button>
 </form>
+
 

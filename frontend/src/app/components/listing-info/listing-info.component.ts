@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, Input} from '@angular/core';
+import {Listing} from "../../../models/listing";
 
 @Component({
   selector: 'app-listing-info',
@@ -6,5 +7,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./listing-info.component.css']
 })
 export class ListingInfoComponent {
-
+  @Input()
+  listing: Listing = {} as Listing;
 }

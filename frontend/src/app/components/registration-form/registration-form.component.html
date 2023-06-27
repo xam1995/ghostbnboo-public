@@ -1,32 +1,75 @@
-<h1>Registration</h1>
+<h1 class="text-uppercase mb-4 text-center text-coral">Registration</h1>
 
-<form>
-
-  <div>
-    <label>First name:</label>
-    <input type="text" id="firstname" name="firstname">
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="pb-4 pb-md-0">
+  <div class="mb-3">
+    <label class="mb-2" for="firstname">First name:</label>
+    <input type="text" id="firstname" formControlName="firstname" name="firstname" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="firstname?.touched && firstname?.invalid" class="alert alert-danger">
+      Required.
+    </div>
+    <div *ngIf="firstname?.touched && firstname?.errors?.['minlength']" class="alert alert-danger">
+      Minimum length is {{firstname?.errors?.['minlength']?.requiredLength}} characters.
+    </div>
+    <div *ngIf="firstname?.touched && firstname?.errors?.['maxlength']" class="alert alert-danger">
+      Maximum length is {{firstname?.errors?.['maxlength']?.requiredLength}} characters.
+    </div>
   </div>
 
-  <div>
-    <label>Last name:</label>
-    <input type="text" id="lastname" name="lastname">
+  <div class="mb-3">
+    <label class="mb-2" for="lastname">Last name:</label>
+    <input type="text" id="lastname" formControlName="lastname" name="lastname" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="lastname?.touched && lastname?.invalid" class="alert alert-danger">
+      Required.
+    </div>
+    <div *ngIf="lastname?.touched && lastname?.errors?.['minlength']" class="alert alert-danger">
+      Minimum length is {{lastname?.errors?.['minlength']?.requiredLength}} characters.
+    </div>
+    <div *ngIf="lastname?.touched && lastname?.errors?.['maxlength']" class="alert alert-danger">
+      Maximum length is {{lastname?.errors?.['maxlength']?.requiredLength}} characters.
+    </div>
   </div>
 
-  <div>
-    <label>Email:</label>
-    <input type="text" id="email" name="email">
+  <div class="mb-4">
+    <label class="mb-2" for="email">Email:</label>
+    <input type="text" id="email" formControlName="email"  name="email" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="email?.touched && email?.invalid" class="alert alert-danger">
+      Required.
+    </div>
+    <div *ngIf="email?.touched && email?.errors?.['email']" class="alert alert-danger">
+      Must be valid email.
+    </div>
   </div>
 
-  <div>
-    <label>Password:</label>
-    <input type="text" id="password1" name="password1">
+  <div class="mb-3 d-flex justify-content-between w-100">
+    <label (click)="updateButton()" id="superghostlabel" class="" [ngClass]="superghost?.value ? 'mb-2 btn flex-grow-1 btn-warning' : 'mb-2 btn flex-grow-1 btn-danger'" for="superghost">Mortal</label>
+    <input type="checkbox" id="superghost" formControlName="superghost"  name="superghost" class="btn-check bg-secondary border-secondary w-100 text-white-50">
+    <div *ngIf="superghost?.touched && superghost?.invalid" class="alert alert-danger">
+      Required.
+    </div>
   </div>
 
-  <div>
-    <label>Confirm password:</label>
-    <input type="text" id="password2" name="password2">
+  <div class="mb-3">
+    <label class="mb-2" for="password1">Password:</label>
+    <input type="password" formControlName="password1" id="password1" name="password1" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="password1?.touched && password1?.invalid" class="alert alert-danger">
+      Required.
+    </div>
+    <div *ngIf="password1?.touched && password1?.errors?.['minlength']" class="alert alert-danger">
+      Minimum length is {{password1?.errors?.['minlength']?.requiredLength}} characters.
+    </div>
   </div>
 
-  <button type="submit" id="submit">Start Haunting</button>
+  <div class="mb-3">
+    <label class="mb-2" for="password2">Confirm password:</label>
+    <input type="password" formControlName="password2" id="password2" name="password2" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="password2?.touched && password2?.invalid" class="alert alert-danger">
+      Required.
+    </div>
+    <div *ngIf="password2?.touched && password2?.errors?.['minlength']" class="alert alert-danger">
+      Minimum length is {{password2?.errors?.['minlength']?.requiredLength}} characters.
+    </div>
+  </div>
+
+  <button type="submit" id="submit" class="btn text-uppercase text-white w-100 bg-coral mt-4">Start the Haunting</button>
 
 </form>

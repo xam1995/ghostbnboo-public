@@ -1,11 +1,13 @@
-<img ngSrc="{{listing.image}}" height="300" style="object-fit: cover; border-radius: 15px" width="300"
+<img ngSrc="{{listing.image}}" routerLink="/listing/{{listing.id}}" height="300" style="object-fit: cover; border-radius: 15px; cursor: pointer" width="280"
      alt="{{listing.title}}_img">
 
-<div style="display: flex; align-items: center; justify-content: space-between; width: 300px">
-  <h3>{{listing.title}}</h3>
-  <h3>🎃 5.0</h3>
+<div class="d-flex justify-content-between align-items-center mt-3 mb-1" style="width: 280px">
+  <h6>{{listing.title}}</h6>
+  <h6>🎃 5.0</h6>
 </div>
 
-<p>{{listing.address}}<br>Oct 29 - 31</p>
+<div class="d-block" style="width: 280px">
+  <p class="text-truncate">{{listing.address}}<br>Oct 29 - 31</p>
+</div>
 
 <p><span style="font-weight: bold">🕸 {{listing.price}}</span> night</p>

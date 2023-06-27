@@ -1,1 +1,30 @@
-/* You can add global styles to this file, and also import other style files */
+@import "node_modules/bootstrap/dist/css/bootstrap.css";
+@import "assets/css/ghost.css";
+
+body {
+  background-color: #0b0c0d;
+}
+
+.bg-advanced-dark {
+  background-color: #0b0c0d;
+}
+
+.bg-coral {
+  background-color: #FD858F;
+}
+
+.bg-coral:hover {
+  background-color: #5FFFE3;
+  color: #FD858F;
+}
+
+.bg-lightblue {
+  background-color: #5FFFE3;
+}
+
+.text-coral {
+  color: #FD858F;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

@@ -1,16 +1,27 @@
-<h1>Haunted Haven Retreat</h1>
-<ul>
-  <li>5 reviews</li>
-  <li>Superghost</li>
-  <li>Shadowville Transilvania</li>
-</ul>
-<div>
-  <img src="https://th.bing.com/th/id/R.ea9be9c8fabbc7c7099e099a4032d766?rik=Qdl9ThO9ku6n0Q&pid=ImgRaw&r=0">
+<div class="my-5">
+  <h4 class="card-title text-coral">{{listing.title}}</h4>
+  <div class="d-flex">
+    <span class="p-3 ps-0">🎃5.0・5 reviews</span>
+    <span class="p-3">Superghost</span>
+    <span class="p-3">{{listing.address}}</span>
+  </div>
+
+  <div class="d-flex flex-row justify-content-between mb-4">
+    <img alt="{{listing.id}}_pic" class="img-fluid col-6 p-1"
+         style="object-fit: cover; border-radius: 15px 0px 0px 15px;"
+         src="{{listing.image}}">
+    <div class="d-flex flex-column m">
+      <img alt="{{listing.id}}_pic" class="img-fluid p-1" style="object-fit: cover; border-radius: 0px 15px 0px 0px;"
+           src="https://th.bing.com/th/id/R.ea9be9c8fabbc7c7099e099a4032d766?rik=Qdl9ThO9ku6n0Q&pid=ImgRaw&r=0">
+      <img alt="{{listing.id}}_pic" class="img-fluid p-1" style="object-fit: cover; border-radius: 0px 0px 15px 0px;"
+           src="https://th.bing.com/th/id/R.ea9be9c8fabbc7c7099e099a4032d766?rik=Qdl9ThO9ku6n0Q&pid=ImgRaw&r=0">
+    </div>
+  </div>
+
+  <h4>Entire haunted home ghosted by {{listing.userId}}</h4>
+  <span>4 mortals・2 bedrooms・4 rusty beds・1 clogged bath</span>
+
+  <hr>
+  <div>
+  </div>
 </div>
-<h2>Entire haunted home ghosted by Morticia </h2>
-<ul>
-  <li>4 mortals</li>
-  <li>2 bedrooms</li>
-  <li>4 rusty beds</li>
-  <li>1 clogged bath</li>
-</ul>
