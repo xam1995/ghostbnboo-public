@@ -1,8 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import {ReviewService} from "../services/review-service/review.service";
-import {Review} from "../models/review";
-import {Ad} from "../models/ad";
-import {AdService} from "../services/ad-service/ad.service";
 
 @Component({
   selector: 'app-root',

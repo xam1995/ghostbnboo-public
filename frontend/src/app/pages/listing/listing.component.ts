@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Listing} from "../../../models/listing";
 import {ListingService} from "../../../services/listing-service/listing.service";
 import {ActivatedRoute} from "@angular/router";
