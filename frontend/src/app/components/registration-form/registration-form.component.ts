@@ -1,7 +1,6 @@
 import {Component} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {UserService} from "../../../services/user-service/user.service";
-import {User} from "../../../models/user";
 import {Router} from "@angular/router";
 import {Registration} from "../../../models/registration";
 
