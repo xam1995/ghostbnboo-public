@@ -35,4 +35,13 @@ public class Review {
     @Column(unique = true)
     private Integer userId;
     private Boolean isEdited;
+
+    public Review(String title, Integer rating, String comment, Integer listingId, Integer userId, Boolean isEdited) {
+        this.title = title;
+        this.rating = rating;
+        this.comment = comment;
+        this.listingId = listingId;
+        this.userId = userId;
+        this.isEdited = isEdited;
+    }
 }

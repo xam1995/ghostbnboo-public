@@ -1,22 +1,20 @@
 package de.brightslearning.backend.user;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
+import org.hibernate.validator.constraints.UniqueElements;
 
 
 @Getter //TODO: nur benötigte Getter und Setter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-//@RequiredArgsConstructor TODO: bei Lust und Laune nachsehen
 @Entity
 public class BnbUser {
     @Id
-    @GeneratedValue
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @NotBlank
@@ -28,6 +26,11 @@ public class BnbUser {
     @Size(max = 100)
     @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
     private String lastName;
+
+    @NotBlank
+    @Size(max = 30)
+   @Column(unique = true)
+    private String userName;
 
     @NotBlank
     @Email
@@ -49,6 +52,7 @@ public class BnbUser {
 
     //constructor without id
     public BnbUser(String firstName, String lastName, String mail, String password, boolean isHost, String profileText, String picture) {
+
         this.firstName = firstName;
         this.lastName = lastName;
         this.mail = mail;
