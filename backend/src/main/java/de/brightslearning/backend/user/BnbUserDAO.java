@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface BnbUserDAO extends CrudRepository<BnbUser, Integer> {
     List<BnbUser> findAll();
-    BnbUser findBnbUsersByUserNameAAndPassword(String username, String password);
+    BnbUser findByMailAndPassword(String username, String password);
 
 
 }

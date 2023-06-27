@@ -16,11 +16,7 @@ public class PictureController {
     @Autowired
     public PictureController(PictureService pictureService) {
         this.pictureService = pictureService;
-
     }
-
-
-
 
     @GetMapping("/api/pictures")
     public List<Picture> showPictures(){

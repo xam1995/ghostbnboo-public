@@ -36,7 +36,7 @@ public class BnbUserService {
     }
 
     public BnbUser findUserByUsernameAndPassword(String username, String password){
-        return this.userDAO.findBnbUsersByUserNameAAndPassword(username, password);
+        return this.userDAO.findByMailAndPassword(username, password);
     }
 
 
