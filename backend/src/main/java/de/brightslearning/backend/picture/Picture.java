@@ -30,10 +30,10 @@ public class Picture {
    @URL(message = "invalid URL")
     private String url;
 
-  //  @NotNull(message = "ID can't be null")
-    //@Min(value= 1, message = "ID must be greater or equal to 1")
-    //@Max(value = 3, message = "ID must be lower or equal to 3")
-    //private Integer order;
+    @NotNull(message = "ID can't be null")
+    @Min(value= 1, message = "ID must be greater or equal to 1")
+    @Max(value = 3, message = "ID must be lower or equal to 3")
+    private Integer position;
 
 
     @Override
@@ -42,7 +42,7 @@ public class Picture {
                 "id=" + id +
                 ", listing_id=" + listingId +
                 ", url='" + url + '\'' +
-             //   ", order=" + order +
+               ", position=" + position +
                 '}';
     }
 

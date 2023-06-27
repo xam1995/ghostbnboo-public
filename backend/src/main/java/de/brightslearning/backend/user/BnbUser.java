@@ -27,10 +27,6 @@ public class BnbUser {
     @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
     private String lastName;
 
-    @NotBlank
-    @Size(max = 30)
-   @Column(unique = true)
-    private String userName;
 
     @NotBlank
     @Email

@@ -1,7 +1,6 @@
 package de.brightslearning.backend.user;
 
-import jakarta.annotation.PostConstruct;
-import lombok.AllArgsConstructor;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -36,11 +35,9 @@ public class BnbUserService {
         return this.userDAO.findById(id).orElse(null);
     }
 
-    public BnbUser findUserByUsername(String username){
-        return this.userDAO.findBnbUsersByUserName(username);
+    public BnbUser findUserByUsernameAndPassword(String username, String password){
+        return this.userDAO.findBnbUsersByUserNameAAndPassword(username, password);
     }
 
-    public BnbUser findUserByPassword(String password){
-       return this.userDAO.findBnbUsersByPassword(password);
-    }
+
 }

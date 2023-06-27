@@ -29,6 +29,11 @@ public class BnbUserController {
         return this.bnbUserService.findById(id) ;
     }
 
+    @PostMapping("/api/users/login")
+    public BnbUser getUserByUsernameAndPassword(@PathVariable String username, @PathVariable String password){
+        return this.bnbUserService.findUserByUsernameAndPassword(username, password);
+    }
+
     @PostMapping("/api/users")
     public BnbUser createUser(@RequestBody BnbUser newBnbUser){
         return bnbUserService.saveUser(newBnbUser);
@@ -43,7 +48,7 @@ public class BnbUserController {
     @DeleteMapping("/api/users/{id}")
     public BnbUser deleteUser(@PathVariable Integer id){
 
-        return bnbUserService.deleteUser(id);
+        return bnbUserService.deleteUserById(id);
     }
 
 }
