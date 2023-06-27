@@ -3,6 +3,7 @@ package de.brightslearning.backend.messages;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Size;
@@ -31,7 +32,6 @@ public class Message  {
     @Size(max = 1000)
     private String messageText;
     @NotNull
-    @PastOrPresent
     private Timestamp timestamp;
 
 

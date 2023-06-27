@@ -1,6 +1,7 @@
 package de.brightslearning.backend.messages;
 
 import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
@@ -9,46 +10,45 @@ import java.util.List;
 
 @Service
 public class MessageService {
-    Timestamp timestamp = Timestamp.valueOf("2022-01-01 00:00:00");
-    private List<Message> fakeMessage = new ArrayList<>();
 
-    @PostConstruct
-    private void setup() {
-        fakeMessage = new ArrayList<>(List.of(
-        new Message(1, 2, 3, 4, "HuBuhhh!", timestamp),
-        new Message(11, 12, 13, 14, "HuBuhhh, HuiBuhh!", timestamp)));
+    private MessageDAO messageDAO;
 
+    @Autowired
+    public MessageService(MessageDAO messageDAO) {
+        this.messageDAO = messageDAO;
     }
 
+
     public List<Message> findAll() {
-        return fakeMessage;
+        return messageDAO.findAll();
     }
 
     public Message findById(Integer id) {
-        return fakeMessage.get(id - 1);
+
+        return messageDAO.findById(id).orElse(null);
     }
 
     public List<Message> findByUserId(Integer userId) {
-        return fakeMessage;
+
+        return messageDAO.findByReceiverIdOrSenderId(userId, userId);
     }
 
     public Message save(Message newMessage) {
-        newMessage.setId(fakeMessage.size()); //Service kümmert sich um id nicht doppelt
-        fakeMessage.add(newMessage); //kümmert sich speichern
-        return newMessage; //um Antworten
+        newMessage.setId(null);
+        return messageDAO.save(newMessage);
     }
 
-    public Message delete(Integer id) {
-        Message deletedMessage = new Message();
-        for (int i = 0; i < fakeMessage.size(); i++) {
-            if (fakeMessage.get(id).getId().equals(id)) {
-                deletedMessage = fakeMessage.get(i);
-            }
+    public Message deleteById(Integer id) {
+        Message deletedMessage = messageDAO.findById(id).orElse(null);
+        if (deletedMessage != null) {
+            messageDAO.deleteById(id);
         }
         return deletedMessage;
     }
 
     public List<Message> deleteAll(Integer userId) {
-        return fakeMessage;
+        List<Message> deletedMessages = messageDAO.findByReceiverIdOrSenderId(userId, userId);
+        messageDAO.deleteAllByReceiverIdOrSenderId(userId, userId);
+        return deletedMessages;
     }
 }

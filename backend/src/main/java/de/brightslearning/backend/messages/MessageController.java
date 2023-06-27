@@ -44,7 +44,7 @@ public class MessageController {
 
     @DeleteMapping("/api/messages/{id}")
     public Message deleteMessage(@PathVariable Integer id) {
-        return messageService.delete(id);
+        return messageService.deleteById(id);
     }
 
     @DeleteMapping("/api/messages/u/{userId}")
