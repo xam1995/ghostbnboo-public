@@ -1,50 +1,33 @@
 package de.brightslearning.backend.ad;
 
-import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class AdService {
 
-    ArrayList<Ad> ads = new ArrayList<>();
+    private AdDAO adDAO;
 
-    @PostConstruct
-    private void generateData(){
-        this.ads.add(new Ad(44, "jkhsd", "aiolhfs", "kjhsdf", 55));
-        this.ads.add(new Ad(45, "asd", "fdgdfg", "kjhsdf", 55));
-        this.ads.add(new Ad(46, "jkggsgdfhsd", "xxxxxxxxxxxx", "kjhsdf", 55));
+    @Autowired
+    public AdService(AdDAO adDAO) {
+        this.adDAO = adDAO;
     }
 
     public List<Ad> findAll(){
-        return this.ads;
+        return adDAO.findAll();
     }
 
     public Ad findById(Integer id){
-        for(Ad ad: this.ads){
-            if(ad.getId().equals(id)){
-                return ad;
-            }
-        }
-        return null;
+        return adDAO.findById(id).orElse(null);
     }
 
     public Ad save(Ad ads){
-        this.ads.add(ads);
-        return ads;
+        return adDAO.save(ads);
     }
 
     public Ad delete(Integer id){
-
-        for(Ad ad: ads){
-            if(ad.getId().equals(id)){
-                this.ads.remove(ad);
-                return ad;
-            }
-        }
-        return null;
+        this.adDAO.deleteById(id);
+        return this.adDAO.findById(id).orElse(null);
     }
-
 }
