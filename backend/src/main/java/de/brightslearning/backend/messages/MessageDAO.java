@@ -19,4 +19,6 @@ public interface MessageDAO extends CrudRepository<Message, Integer> {
 
     void deleteAllByReceiverIdOrSenderId(Integer receiverId, Integer senderId);
 
+    List<Message> findByListingId(Integer listingId);
+
 }

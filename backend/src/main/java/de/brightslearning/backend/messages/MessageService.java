@@ -19,7 +19,6 @@ public class MessageService {
     }
 
     public Message findById(Integer id) {
-
         return messageDAO.findById(id).orElse(null);
     }
 
@@ -46,4 +45,9 @@ public class MessageService {
         messageDAO.deleteAllByReceiverIdOrSenderId(userId, userId);
         return deletedMessages;
     }
+
+    public List<Message> findByListingId(Integer listingId) {
+        return messageDAO.findByListingId(listingId);
+    }
+
 }

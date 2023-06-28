@@ -1,4 +1,8 @@
 import { Component } from '@angular/core';
+import {FormControl, FormGroup, Validators} from "@angular/forms";
+import {Message} from "../../../models/message";
+import {MessageService} from "../../../services/message-service/message.service";
+import {UserService} from "../../../services/user-service/user.service";
 
 @Component({
   selector: 'app-current-chat',
@@ -7,4 +11,44 @@ import { Component } from '@angular/core';
 })
 export class CurrentChatComponent {
 
+  messageOne: Message = {} as Message;
+
+
+
+  sendMessage() {
+    this.form.reset();
+  }
+
+  chat: Message[] = [];
+
+  form = new FormGroup({
+    message: new FormControl('', [Validators.maxLength(1000)]),
+  });
+
+  constructor(private messageService: MessageService, private userService: UserService) {
+  }
+
+  get message() {
+    return this.form.get('message');
+  }
+
+
+  onSubmit() {
+    if (!this.form.invalid) {
+      this.setMessage();
+      this.sendMessage();
+      this.messageService.save(this.messageOne).subscribe(data => {
+        this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => (this.chat = data2));
+      });
+
+    }
+  }
+
+  private setMessage() {
+    this.messageOne.messageText = <string>this.message?.value;
+    this.messageOne.listingId = 1;
+    this.messageOne.senderId = this.userService.currentUser.id;
+    this.messageOne.receiverId = 2;
+    this.messageOne.timestamp = Date.now();
+  }
 }

@@ -24,7 +24,7 @@ export class MessageService {
   }
 
   save(message: Message) {
-    return this.http.post<Message>('api/messages/', message);
+    return this.http.post<Message>('api/messages', message);
   }
 
   delete(id: number) {
@@ -33,5 +33,11 @@ export class MessageService {
 
   deleteByUserId(user_id: number) {
     return this.http.delete<Message>('api/messages/u/' + user_id);
+  }
+
+  findbyListingId(listingId: number) {
+    return this.http.get<Message[]>(
+      'api/messages/l/' + listingId
+    );
   }
 }

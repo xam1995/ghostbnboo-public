@@ -51,4 +51,9 @@ public class MessageController {
     public List<Message> deleteMessagesFromUser(@PathVariable Integer userId) {
         return messageService.deleteAll(userId);
     }
+
+    @GetMapping("/api/messages/l/{listingId}")
+    public List<Message> findByListingId(@PathVariable Integer listingId){
+        return messageService.findByListingId(listingId);
+    }
 }
