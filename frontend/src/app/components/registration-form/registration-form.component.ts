@@ -1,8 +1,8 @@
 import {Component} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {UserService} from "../../../services/user-service/user.service";
-import {User} from "../../../models/user";
 import {Router} from "@angular/router";
+import {Registration} from "../../../models/registration";
 
 @Component({
   selector: 'app-registration-form',
@@ -11,7 +11,7 @@ import {Router} from "@angular/router";
 })
 export class RegistrationFormComponent {
 
-  user: User = {} as User;
+  user: Registration = {} as Registration;
 
   form = new FormGroup({
     firstname: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]),
@@ -52,7 +52,7 @@ export class RegistrationFormComponent {
   onSubmit() {
     if (!this.form.invalid) {
       this.setUser();
-      this.userService.save(this.user);
+      this.userService.save(this.user).subscribe(data => console.log(data));
       this.router.navigate(['/signupsuccess']);
     }
   }
@@ -62,9 +62,9 @@ export class RegistrationFormComponent {
     this.user.lastName = <string>this.lastname?.value;
     this.user.mail = <string>this.email?.value;
     this.user.password = <string>this.password1?.value;
-    this.user.isHost = <boolean>this.superghost?.value;
-    this.user.picture = '';
-    this.user.profileText = '';
+    this.user.host = <boolean>this.superghost?.value;
+    this.user.picture = 'http://www.google.com';
+    this.user.profileText = '...';
   }
 
   updateButton() {

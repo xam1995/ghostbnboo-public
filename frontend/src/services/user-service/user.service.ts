@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {User} from "../../models/user";
+import {Registration} from "../../models/registration";
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +22,7 @@ export class UserService {
     return this.http.get<User>('/api/users/' + id);
   }
 
-  save(user: User){
+  save(user: Registration){
     return this.http.post<User>('/api/users', user);
   }
 

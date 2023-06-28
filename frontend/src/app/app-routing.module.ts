@@ -12,12 +12,17 @@ import {LogoutComponent} from "./pages/logout/logout.component";
 import {ListingFormComponent} from "./pages/listing-form/listing-form.component";
 import {SignupSuccessComponent} from "./pages/signup-success/signup-success.component";
 import {ProfileEditComponent} from "./pages/profile-edit/profile-edit.component";
+import {ReviewFormComponent} from "./components/review-form/review-form.component";
+import {ReviewEditComponent} from "./pages/review-edit/review-edit.component";
+import {LoginSuccessComponent} from "./pages/login-success/login-success.component";
 
 const routes: Routes = [
   {path: "", component: HomeComponent},
   {path: "login", component: LoginComponent},
+  {path: "loginsuccess", component: LoginSuccessComponent},
   {path: "logout", component: LogoutComponent},
   {path: "register", component: RegistrationComponent},
+  {path: "review/edit/:id", component: ReviewEditComponent},
   {path: "listings", component: ListingsComponent},
   {path: "listing/:id", component: ListingComponent},
   {path: "listing/edit/:id", component: ListingFormComponent},

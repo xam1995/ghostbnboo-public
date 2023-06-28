@@ -43,6 +43,9 @@ import { SignupSuccessMessageComponent } from './components/signup-success-messa
 import { ProfileEditComponent } from './pages/profile-edit/profile-edit.component';
 import { ProfileEditingComponent } from './components/profile-editing/profile-editing.component';
 import {MatIconModule} from "@angular/material/icon";
+import { ReviewEditComponent } from './pages/review-edit/review-edit.component';
+import { LoginSuccessMessageComponent } from './components/login-success-message/login-success-message.component';
+import { LoginSuccessComponent } from './pages/login-success/login-success.component';
 
 @NgModule({
   declarations: [
@@ -78,7 +81,10 @@ import {MatIconModule} from "@angular/material/icon";
     SignupSuccessComponent,
     SignupSuccessMessageComponent,
     ProfileEditComponent,
-    ProfileEditingComponent
+    ProfileEditingComponent,
+    ReviewEditComponent,
+    LoginSuccessMessageComponent,
+    LoginSuccessComponent
   ],
   imports: [
     BrowserModule,
