@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
-import org.hibernate.validator.constraints.UniqueElements;
+
 
 
 @Getter //TODO: nur benötigte Getter und Setter
@@ -19,12 +19,12 @@ public class BnbUser {
 
     @NotBlank
     @Size(max = 100)
-    @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
+  //  @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
     private String firstName;
 
     @NotBlank
     @Size(max = 100)
-    @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
+ //   @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
     private String lastName;
 
 

@@ -1,35 +1,65 @@
 <h1 class="text-uppercase mb-4 text-center text-coral">Update your profile</h1>
-<form class="w-100">
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="w-100">
 
   <div class="mb-3">
     <label class="mb-2" for="firstname">First name:</label>
-    <input type="text" id="firstname" name="firstname" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="text" id="firstname" [placeholder]="user.firstName" formControlName="firstname" name="firstname" class="form-control bg-secondary border-secondary text-white-50">
+      <div *ngIf="firstname?.touched && firstname?.errors?.['minlength']">
+        Minimum length is {{firstname?.errors?.['minlength']?.requiredLength}} characters.
+      </div>
+    <div *ngIf="firstname?.touched && firstname?.errors?.['maxlength']" class="alert alert-danger">
+      Maximum length is {{firstname?.errors?.['maxlength']?.requiredLength}} characters.
+    </div>
   </div>
 
   <div class="mb-3">
     <label class="mb-2" for="lastname">Last name:</label>
-    <input type="text" id="lastname" name="lastname" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="text" id="lastname" [placeholder]="user.lastName" formControlName="lastname" name="lastname" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="lastname?.touched && lastname?.errors?.['minlength']" class="alert alert-danger">
+      Minimum length is {{lastname?.errors?.['minlength']?.requiredLength}} characters.
+    </div>
+    <div *ngIf="lastname?.touched && lastname?.errors?.['maxlength']" class="alert alert-danger">
+      Maximum length is {{lastname?.errors?.['maxlength']?.requiredLength}} characters.
+    </div>
   </div>
 
   <div class="mb-3">
     <label class="mb-2" for="profiletext">Info:</label>
-    <input type="text" id="profiletext"  name="profiletext" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="text" id="profiletext" [placeholder]="user.profileText" formControlName="profiletext"  name="profiletext" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="profiletext?.touched && profiletext?.errors?.['maxlength']" class="alert alert-danger">
+      Maximum length is {{profiletext?.errors?.['maxlength']?.requiredLength}} characters.
+    </div>
   </div>
 
   <div class="mb-3">
     <label class="mb-2" for="pictureurl">Profile picture URL:</label>
-    <input type="password" id="pictureurl" name="pictureurl" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="text" id="pictureurl" [placeholder]="user.picture"  formControlName="pictureurl" name="pictureurl" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="pictureurl?.touched && pictureurl?.errors?.['pattern']" class="alert alert-danger">
+      Invalid URL
+    </div>
   </div>
 
 
   <div class="mb-3">
     <label class="mb-2" for="password1">Old password:</label>
-    <input type="password" id="password1" name="password1" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="password" id="password1" formControlName="password1" name="password1" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="password1?.touched && password1?.errors?.['pattern']" class="alert alert-danger">
+      Please insert your old password.
+    </div>
   </div>
 
   <div class="mb-3">
     <label class="mb-2" for="password2">New password:</label>
-    <input type="password" id="password2" name="password2" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="password" id="password2" formControlName="password2" name="password2" class="form-control bg-secondary border-secondary text-white-50">
+    <div *ngIf="password2?.touched && password2?.errors?.['minlength']" class="alert alert-danger">
+      Minimum length is {{password2?.errors?.['minlength']?.requiredLength}} characters.
+    </div>
+    <div *ngIf="password2?.touched && password2?.errors?.['maxlength']" class="alert alert-danger">
+      Maximum length is {{password1?.errors?.['maxlength']?.requiredLength}} characters.
+    </div>
+    <div *ngIf="password2?.touched && password2?.errors?.['pattern']" class="alert alert-danger">
+      Password must contain at least one lowercase letter, one uppercase letter, and one digit
+    </div>
   </div>
 
   <button type="submit" id="submit" class="btn text-uppercase text-white w-100 bg-coral mt-4">Confirm Haunting</button>

@@ -25,6 +25,10 @@ export class UserService {
     return this.http.post<User>('/api/users', user);
   }
 
+  update(user: User){
+    return this.http.put<User>('/api/users/' + user.id, user);
+  }
+
   delete(id: number){
     return this.http.delete<User>('/api/users/' + id);
   }
