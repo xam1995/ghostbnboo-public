@@ -1,5 +1,4 @@
-import {Component, OnInit} from '@angular/core';
-import {User} from "../../../models/user";
+import {Component} from '@angular/core';
 import {UserService} from "../../../services/user-service/user.service";
 
 @Component({
@@ -7,18 +6,7 @@ import {UserService} from "../../../services/user-service/user.service";
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })
-export class NavbarComponent implements OnInit{
-
-  user?: User = {} as User;
-
-  constructor(private userService: UserService) {
+export class NavbarComponent{
+  constructor(public userService: UserService) {
   }
-  ngOnInit(): void {
-    let userId = sessionStorage.getItem("userId");
-    if (userId !== null) {
-        this.userService.findById(Number(userId)).subscribe(data => this.user = data);
-    }
-  }
-
-
 }

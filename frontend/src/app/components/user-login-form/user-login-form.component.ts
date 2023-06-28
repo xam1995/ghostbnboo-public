@@ -31,7 +31,8 @@ export class UserLoginFormComponent implements OnInit {
     this.userService.login(this.email?.value, this.password?.value).subscribe(data => {
       sessionStorage.setItem("sessionId", data.id);
       // @ts-ignore
-      sessionStorage.setItem("userId", <string>data.user.id);
+      sessionStorage.setItem("expiresAt", <string>data.expiresAt);
+      this.router.navigate(['/listings'])
     });
 
   }

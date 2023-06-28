@@ -52,7 +52,7 @@ export class RegistrationFormComponent {
   onSubmit() {
     if (!this.form.invalid) {
       this.setUser();
-      this.userService.save(this.user);
+      this.userService.save(this.user).subscribe(data => console.log(data));
       this.router.navigate(['/signupsuccess']);
     }
   }
