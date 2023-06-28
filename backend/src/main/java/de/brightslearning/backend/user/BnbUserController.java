@@ -29,10 +29,7 @@ public class BnbUserController {
         return this.bnbUserService.findById(id) ;
     }
 
-    @PostMapping("/api/users/login")
-    public BnbUser getUserByUsernameAndPassword(@PathVariable String username, @PathVariable String password){
-        return this.bnbUserService.findUserByUsernameAndPassword(username, password);
-    }
+
 
     @PostMapping("/api/users")
     public BnbUser createUser(@RequestBody BnbUser newBnbUser){

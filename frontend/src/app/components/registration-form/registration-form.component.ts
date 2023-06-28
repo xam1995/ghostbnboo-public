@@ -52,7 +52,7 @@ export class RegistrationFormComponent {
   onSubmit() {
     if (!this.form.invalid) {
       this.setUser();
-      this.userService.save(this.user).subscribe(data => console.log(data));
+      this.userService.save(this.user);
       this.router.navigate(['/signupsuccess']);
     }
   }
@@ -63,8 +63,8 @@ export class RegistrationFormComponent {
     this.user.mail = <string>this.email?.value;
     this.user.password = <string>this.password1?.value;
     this.user.host = <boolean>this.superghost?.value;
-    this.user.picture = 'http://www.google.com';
-    this.user.profileText = '...';
+    this.user.picture = 'https://media.istockphoto.com/id/1340782350/photo/floating-ghost-evil-spirit-looking-over-her-shoulder-in-a-derelict-asylum-hospital.jpg?s=612x612&w=0&k=20&c=tTRckdCFHaRf9tYCo1XIgW0dxdxLXf1ns3aFqrDISKU=';
+    this.user.profileText = 'Hey, I just started using GhostBnBoo!';
   }
 
   updateButton() {

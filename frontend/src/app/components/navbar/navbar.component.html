@@ -16,6 +16,7 @@
           <div class="dropdown-menu dropdown-menu-dark">
             <a routerLink="/register" class="dropdown-item">Signup</a>
             <a routerLink="/login" class="dropdown-item">Login</a>
+            <a *ngIf="user?.id !== null" routerLink="/logout" class="dropdown-item">Logout</a>
             <a routerLink="/profile/1" class="dropdown-item"> Profile</a>
             <a routerLink="/chat" class="dropdown-item">Chat</a>
           </div>

@@ -46,6 +46,10 @@ import {MatIconModule} from "@angular/material/icon";
 import { ReviewEditComponent } from './pages/review-edit/review-edit.component';
 import { LoginSuccessMessageComponent } from './components/login-success-message/login-success-message.component';
 import { LoginSuccessComponent } from './pages/login-success/login-success.component';
+import { TermsComponent } from './pages/terms/terms.component';
+import { TermsOfServiceComponent } from './components/terms-of-service/terms-of-service.component';
+import { PrivacyComponent } from './pages/privacy/privacy.component';
+import { PrivacyStatementComponent } from './components/privacy-statement/privacy-statement.component';
 
 @NgModule({
   declarations: [
@@ -84,7 +88,11 @@ import { LoginSuccessComponent } from './pages/login-success/login-success.compo
     ProfileEditingComponent,
     ReviewEditComponent,
     LoginSuccessMessageComponent,
-    LoginSuccessComponent
+    LoginSuccessComponent,
+    TermsComponent,
+    TermsOfServiceComponent,
+    PrivacyComponent,
+    PrivacyStatementComponent
   ],
   imports: [
     BrowserModule,

@@ -8,7 +8,7 @@ import {Router} from "@angular/router";
   templateUrl: './user-login-form.component.html',
   styleUrls: ['./user-login-form.component.css']
 })
-export class UserLoginFormComponent implements OnInit{
+export class UserLoginFormComponent implements OnInit {
   hauntFactor = 0.0;
 
   form: FormGroup = new FormGroup({
@@ -28,7 +28,12 @@ export class UserLoginFormComponent implements OnInit{
   }
 
   onSubmit() {
-    this.userService.findById(1).subscribe(data => console.log(data));
+    this.userService.login(this.email?.value, this.password?.value).subscribe(data => {
+      sessionStorage.setItem("sessionId", data.id);
+      // @ts-ignore
+      sessionStorage.setItem("userId", <string>data.user.id);
+    });
+
   }
 
   callSpookyAi() {

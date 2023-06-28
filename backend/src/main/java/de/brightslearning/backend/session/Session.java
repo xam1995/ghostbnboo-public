@@ -1,6 +1,7 @@
 package de.brightslearning.backend.session;
 
 import de.brightslearning.backend.user.BnbUser;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -10,14 +11,14 @@ import java.util.UUID;
 
 @Getter
 @Setter
-//@Entity
-//@Table
+@Entity
+@Table
 @NoArgsConstructor
 public class Session {
-    //@Id
+    @Id
     private String id = UUID.randomUUID().toString();
 
-    //@ManyToOne
+    @ManyToOne
     private BnbUser user;
     private Instant expiresAt;
 
