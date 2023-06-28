@@ -1,14 +1,9 @@
 package de.brightslearning.backend.listing;
 
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import de.brightslearning.backend.user.BnbUser;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,11 +24,11 @@ public class Listing {
     private Integer id;
     @NotNull
     @Size(max = 100)
-    @Pattern(regexp = "^[a-zA-Z0-9]+$", message = "Special characters forbidden")
+    //@Pattern(regexp = "^[a-zA-Z0-9]+$", message = "Special characters forbidden")
     private String address;
     @NotNull
     @Size(max = 100)
-    @Pattern(regexp = "^[a-zA-Z0-9]+$", message = "Special characters forbidden")
+    //@Pattern(regexp = "^[a-zA-Z0-9]+$", message = "Special characters forbidden")
     private String title;
 
     @Size(max = 1000)
@@ -42,10 +37,13 @@ public class Listing {
 
     @URL(message = "Not a valid URL")
     private String image;
-    @Column(unique = true)
+
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private BnbUser user;
+
     @Min(value = 1)
-    private Integer userId;
-    @Pattern(regexp = "\\d+", message = "You must not enter anything but numbers")
+    @Max(value = 1000000)
     private Integer price;
 
 
@@ -57,7 +55,7 @@ public class Listing {
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
                 ", image='" + image + '\'' +
-                ", userId=" + userId +
+                ", userId=" + user +
                 ", price=" + price +
                 '}';
     }

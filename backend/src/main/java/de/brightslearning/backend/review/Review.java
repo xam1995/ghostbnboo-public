@@ -1,5 +1,7 @@
 package de.brightslearning.backend.review;
 
+import de.brightslearning.backend.listing.Listing;
+import de.brightslearning.backend.user.BnbUser;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -29,19 +31,14 @@ public class Review {
     @NotNull
     @Size(max = 500)
     private String comment;
-    @NotNull
-    private Integer listingId;
-    @NotNull
-    @Column(unique = true)
-    private Integer userId;
-    private Boolean isEdited;
 
-    public Review(String title, Integer rating, String comment, Integer listingId, Integer userId, Boolean isEdited) {
-        this.title = title;
-        this.rating = rating;
-        this.comment = comment;
-        this.listingId = listingId;
-        this.userId = userId;
-        this.isEdited = isEdited;
-    }
+    @OneToOne
+    @JoinColumn(name = "listing_id")
+    private Listing listing;
+
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private BnbUser user;
+
+    private Boolean isEdited;
 }

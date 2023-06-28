@@ -1,27 +1,29 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {Listing} from "../../../models/listing";
 import {ListingService} from "../../../services/listing-service/listing.service";
-import {Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 
 @Component({
   selector: 'app-listing-description-form',
   templateUrl: './listing-description-form.component.html',
   styleUrls: ['./listing-description-form.component.css']
 })
-export class ListingDescriptionFormComponent {
+export class ListingDescriptionFormComponent implements OnInit{
 
   private listing: Listing = {} as Listing;
+
+  header: string = '';
 
   form = new FormGroup({
     title: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]),
     address: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]),
     description: new FormControl('', [Validators.required, Validators.minLength(10), Validators.maxLength(1000)]),
-    pictureUrl: new FormControl([false, Validators.required]),
+    pictureUrl: new FormControl('', Validators.required),
     price: new FormControl('', [Validators.required, Validators.minLength(1), Validators.max(100000)])
   });
 
-  constructor(private listingService: ListingService, private router: Router) {
+  constructor(private listingService: ListingService, private router: Router, private activatedRoute: ActivatedRoute) {
   }
 
 
@@ -63,5 +65,9 @@ export class ListingDescriptionFormComponent {
     this.listing.image = <string>this.image?.value;
     // @ts-ignore
     this.listing.price = <number>this.price?.value;
+  }
+
+  ngOnInit(): void {
+
   }
 }

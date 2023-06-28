@@ -52,7 +52,6 @@ export class UserService {
     let date = new Date(<string>tokenExpiresAt);
     let today = new Date(Date.now());
 
-    console.log(tokenExpiresAt);
     return date > today;
 
   }

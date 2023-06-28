@@ -11,7 +11,7 @@
 
         <li class="nav-item dropdown">
           <button class="btn bg-advanced-dark text-white" data-bs-toggle="dropdown" aria-expanded="false">
-            <img alt="profilepic" height="24" width="24" *ngIf="userService.isLoggedIn()"
+            <img alt="profilepic" height="24" width="24" style="border-radius: 12px" *ngIf="userService.isLoggedIn()"
                  ngSrc="{{userService.currentUser.picture}}">
             <mat-icon *ngIf="!userService.isLoggedIn()" fontIcon="person_outline_icon"></mat-icon>
           </button>
@@ -21,6 +21,7 @@
             <a *ngIf="userService.isLoggedIn()" (click)="userService.logout()" routerLink="/logout" class="dropdown-item">Logout {{userService.currentUser.firstName}}</a>
             <a *ngIf="userService.isLoggedIn()" routerLink="/profile/{{userService.currentUser.id}}" class="dropdown-item"> Profile</a>
             <a *ngIf="userService.isLoggedIn()" routerLink="/chat" class="dropdown-item">Chat</a>
+            <a *ngIf="userService.isLoggedIn()" routerLink="/listing/new" class="dropdown-item">New Listing</a>
           </div>
         </li>
       </div>

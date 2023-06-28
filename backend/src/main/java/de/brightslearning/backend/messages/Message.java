@@ -1,12 +1,11 @@
 package de.brightslearning.backend.messages;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import de.brightslearning.backend.listing.Listing;
+import de.brightslearning.backend.user.BnbUser;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
-
 
 
 import java.sql.Timestamp;
@@ -16,16 +15,26 @@ import java.sql.Timestamp;
 @Getter //TODO nur notwendige Getter und Setter
 @Setter
 @Entity
-public class Message  {
+public class Message {
     @Id
     @GeneratedValue
     private Integer id;
+
     @NotNull
-    private Integer listingId;
+    @OneToOne
+    @JoinColumn(name = "listing_id")
+    private Listing listing;
+
     @NotNull
-    private Integer senderId;
+    @OneToOne
+    @JoinColumn(name = "sender_id")
+    private BnbUser sender;
+
     @NotNull
-    private Integer receiverId;
+    @OneToOne
+    @JoinColumn(name = "receiver_id")
+    private BnbUser receiver;
+
     @NotNull
     @Size(max = 1000)
     private String messageText;
@@ -37,9 +46,9 @@ public class Message  {
     public String toString() {
         return "Message{" +
                 "id=" + id +
-                ", listingId=" + listingId +
-                ", senderId=" + senderId +
-                ", receiverId=" + receiverId +
+                ", listingId=" + listing +
+                ", senderId=" + sender +
+                ", receiverId=" + receiver +
                 ", messageText='" + messageText + '\'' +
                 ", timestamp=" + timestamp +
                 '}';
