@@ -1,5 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {Listing} from "../../../models/listing";
+import {UserService} from "../../../services/user-service/user.service";
 
 @Component({
   selector: 'app-listing-info',
@@ -9,4 +10,7 @@ import {Listing} from "../../../models/listing";
 export class ListingInfoComponent {
   @Input()
   listing: Listing = {} as Listing;
+
+  constructor(public userService: UserService) {
+  }
 }

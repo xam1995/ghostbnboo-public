@@ -12,7 +12,7 @@ import java.sql.Timestamp;
 
 @NoArgsConstructor
 @AllArgsConstructor
-@Getter //TODO nur notwendige Getter und Setter
+@Getter
 @Setter
 @Entity
 public class Message {

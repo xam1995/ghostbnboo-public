@@ -18,6 +18,14 @@ export class ReviewService {
     return this.http.get<Review>('/api/reviews/' + id);
   }
 
+  findByUserId(id: number) {
+    return this.http.get<Review[]>('/api/reviews/u/' + id);
+  }
+
+  findByListingId(id: number) {
+    return this.http.get<Review[]>('/api/reviews/l/' + id);
+  }
+
   save(review: Review) {
     return this.http.post<Review>('/api/reviews', review);
   }

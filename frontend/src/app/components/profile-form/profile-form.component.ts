@@ -2,6 +2,7 @@ import {Component, Input, OnInit} from '@angular/core';
 import {User} from "../../../models/user";
 import {ReviewService} from "../../../services/review-service/review.service";
 import {Review} from "../../../models/review";
+import {UserService} from "../../../services/user-service/user.service";
 
 @Component({
   selector: 'app-profile-form',
@@ -14,11 +15,11 @@ export class ProfileFormComponent implements OnInit{
 
   reviews: Review[] = [];
 
-  constructor(private reviewService: ReviewService) {
+  constructor(private reviewService: ReviewService, public userService: UserService) {
   }
 
   ngOnInit(): void {
-    this.reviewService.findAll().subscribe(data => this.reviews = data);
+    this.reviewService.findByUserId(this.userService.currentUser.id).subscribe(data => this.reviews = data);
   }
 
 

@@ -14,7 +14,7 @@ import lombok.Setter;
 import org.hibernate.validator.constraints.URL;
 
 @Getter
-@Setter //TODO: nur notwendige getter und setter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity

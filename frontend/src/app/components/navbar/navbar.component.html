@@ -1,21 +1,15 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-advanced-dark border-secondary border-bottom">
-  <div class="container mx-5">
+<nav class="navbar navbar-dark bg-advanced-dark border-secondary border-bottom">
+  <div class="container">
     <img alt="ghostbnboologo" src="assets/images/ghostbnboologo.PNG" class="navbar-brand" height="60" routerLink="/">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
-            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
+      <div class="d-flex flex-nowrap align-items-center">
         <a routerLink="/listings" class="nav-link">Haunted Homes</a>
-
-        <li class="nav-item dropdown">
+        <div class="dropdown">
           <button class="btn bg-advanced-dark text-white" data-bs-toggle="dropdown" aria-expanded="false">
             <img alt="profilepic" height="24" width="24" style="border-radius: 12px" *ngIf="userService.isLoggedIn()"
                  ngSrc="{{userService.currentUser.picture}}">
             <mat-icon *ngIf="!userService.isLoggedIn()" fontIcon="person_outline_icon"></mat-icon>
           </button>
-          <div class="dropdown-menu dropdown-menu-dark">
+          <div class="dropdown-menu-end dropdown-menu dropdown-menu-dark">
             <a *ngIf="!userService.isLoggedIn()" routerLink="/register" class="dropdown-item">Signup</a>
             <a *ngIf="!userService.isLoggedIn()" routerLink="/login" class="dropdown-item">Login</a>
             <a *ngIf="userService.isLoggedIn()" (click)="userService.logout()" routerLink="/logout" class="dropdown-item">Logout {{userService.currentUser.firstName}}</a>
@@ -23,8 +17,7 @@
             <a *ngIf="userService.isLoggedIn()" routerLink="/chat" class="dropdown-item">Chat</a>
             <a *ngIf="userService.isLoggedIn()" routerLink="/listing/new" class="dropdown-item">New Listing</a>
           </div>
-        </li>
+        </div>
       </div>
     </div>
-  </div>
 </nav>

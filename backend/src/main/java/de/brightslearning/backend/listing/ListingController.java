@@ -36,7 +36,6 @@ public class ListingController {
 
     @PutMapping("/api/listings/{id}")
     public Listing updateListing(@PathVariable Integer id, @RequestBody Listing updatedListing){
-        updatedListing.setDescription("UPDATED YA");
         return listingService.save(updatedListing);
     }
 }

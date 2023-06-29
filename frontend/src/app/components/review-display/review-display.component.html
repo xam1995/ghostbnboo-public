@@ -1,10 +1,15 @@
-<div>
+<div class="col-10 col-md-4">
   <div class="d-flex flex-column">
     <div class="d-flex">
-      <h6>{{review.title}} 🎃 {{review.rating}}</h6>
+      <h6>{{review.title}} 🎃 {{review.rating | number:'1.1'}}</h6>
     </div>
-    <div>
-      <p>{{review.user_id}} | {{review.listing_id}}</p>
+    <div class="d-flex align-items-center mb-2">
+      <img class="pe-2" src="{{reviewer.picture}}" alt="reviewerpicture" height="50" width="50"
+           style="border-radius: 25px; object-fit: cover">
+      <div class="d-flex flex-column">
+        <span>{{reviewer.firstName}}</span>
+        <span>October 2022</span>
+      </div>
     </div>
   </div>
   <div style="width:300px">

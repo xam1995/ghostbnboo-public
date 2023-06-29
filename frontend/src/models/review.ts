@@ -1,6 +1,6 @@
 export interface Review {
-  user_id: number;
-  listing_id: number;
+  userId: number;
+  listingId: number;
   id: number;
   comment: string;
   title: string;

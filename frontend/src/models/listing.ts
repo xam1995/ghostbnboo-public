@@ -6,6 +6,6 @@ export interface Listing {
   title: string;
   description: string;
   image: string;
-  user: User;
+  userId: number;
   price: number;
 }

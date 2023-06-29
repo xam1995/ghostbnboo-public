@@ -1,9 +1,15 @@
 <div class="my-5">
-  <h4 class="card-title text-coral">{{listing.title}}</h4>
+  <div class="d-flex align-items-center justify-content-between">
+    <h4 class="card-title text-coral pe-5">{{listing.title}}</h4>
+    <button class="btn btn-outline-danger" routerLink="/listing/edit/{{listing.id}}"
+            *ngIf="listing.userId== userService.currentUser.id">EDIT
+    </button>
+  </div>
   <div class="d-flex">
-    <span class="p-3 ps-0">🎃5.0・5 reviews</span>
-    <span class="p-3">Superghost</span>
-    <span class="p-3">{{listing.address}}</span>
+    <span class="p-3 ps-0">🎃{{averageRating | number:'1.1'}}・{{reviews.length}} reviews</span>
+    <span class="p-3 d-flex"><mat-icon class="me-1" style="color: orange" fontIcon="verified_user"></mat-icon>Superghost</span>
+    <span class="p-3 d-flex"><mat-icon class="me-1" style="color: orange" fontIcon="home"></mat-icon>
+      {{listing.address}}</span>
   </div>
 
   <div class="d-flex flex-row justify-content-between mb-4">
@@ -18,8 +24,15 @@
     </div>
   </div>
 
-  <h4>Entire haunted home ghosted by {{listing.user.firstName}} {{listing.user.lastName}}</h4>
-  <span>4 mortals・2 bedrooms・4 rusty beds・1 clogged bath</span>
+
+  <div class="d-flex justify-content-between">
+    <div>
+      <h4> Entire haunted home ghosted by {{host.firstName}} {{host.lastName}}</h4>
+      <span>4 mortals・2 bedrooms・4 rusty beds・1 clogged bath</span>
+    </div>
+    <img routerLink="/profile/{{host.id}}" src="{{host.picture}}" height="50" width="50" alt="hostpicture"
+         style="border-radius: 25px; object-fit: cover; cursor: pointer">
+  </div>
 
   <hr>
   <div>

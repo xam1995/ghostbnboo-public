@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {User} from "../../../models/user";
 import {UserService} from "../../../services/user-service/user.service";
 import {ActivatedRoute} from "@angular/router";
+import {ReviewService} from "../../../services/review-service/review.service";
 
 @Component({
   selector: 'app-profile',
@@ -11,11 +12,13 @@ import {ActivatedRoute} from "@angular/router";
 export class ProfileComponent implements  OnInit{
   user : User = {} as User;
 
-  constructor(private userService : UserService, private activeRoute: ActivatedRoute) {
+  constructor(private userService : UserService, private reviewService: ReviewService, private activeRoute: ActivatedRoute) {
   }
 
   ngOnInit(): void {
-    this.activeRoute.params.subscribe(p =>  this.userService.findById(p["id"]).subscribe(data => this.user = data));
+    this.activeRoute.params.subscribe(p => {
+      this.userService.findById(p["id"]).subscribe(data => this.user = data);
+    });
   }
 
 

@@ -3,7 +3,7 @@
 
   <div class="mb-3">
     <label class="mb-2" for="title">Title:</label>
-    <input type="text" id="title" formControlName="title" name="title" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="text" id="title" [placeholder]="listing?.title !== undefined ? listing?.title : ''" formControlName="title" name="title" class="form-control bg-secondary border-secondary text-white-50">
     <div *ngIf="title?.touched && title?.invalid" class="alert alert-danger">
       Required.
     </div>
@@ -17,7 +17,7 @@
 
   <div class="mb-3">
     <label class="mb-2" for="address">Address:</label>
-    <input type="text" id="address" formControlName="address" name="address" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="text" id="address" [placeholder]="listing?.address !== undefined ? listing?.address : ''" formControlName="address" name="address" class="form-control bg-secondary border-secondary text-white-50">
     <div *ngIf="title?.touched && title?.invalid" class="alert alert-danger">
       Required.
     </div>
@@ -31,7 +31,7 @@
 
   <div class="mb-3">
     <label class="mb-2" for="description">Description:</label>
-    <input type="text" id="description" formControlName="description" name="description" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="text" id="description" [placeholder]="listing?.description !== undefined ? listing?.description : ''" formControlName="description" name="description" class="form-control bg-secondary border-secondary text-white-50">
     <div *ngIf="description?.touched && description?.invalid" class="alert alert-danger">
       Required.
     </div>
@@ -45,7 +45,7 @@
 
   <div class="mb-3">
     <label class="mb-2" for="pictureurl">Picture URL:</label>
-    <input type="text" id="pictureurl" name="pictureurl" formControlName="pictureUrl" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="text" id="pictureurl" name="pictureurl" [placeholder]="listing?.image !== undefined ? listing?.image : ''" formControlName="pictureUrl" class="form-control bg-secondary border-secondary text-white-50">
     <div *ngIf="image?.touched && image?.invalid" class="alert alert-danger">
       Required.
     </div>
@@ -56,7 +56,7 @@
 
   <div class="mb-3">
     <label class="mb-2" for="price">Price per night in 🕸:</label>
-    <input type="number" id="price" name="price" formControlName="price" class="form-control bg-secondary border-secondary text-white-50">
+    <input type="number" id="price" name="price" [placeholder]="listing?.price !== undefined ? listing?.price : ''" formControlName="price" class="form-control bg-secondary border-secondary text-white-50">
     <div *ngIf="price?.touched && price?.invalid" class="alert alert-danger">
       Required.
     </div>

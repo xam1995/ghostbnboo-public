@@ -1,15 +1,16 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
-import {Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {Review} from "../../../models/review";
 import {ReviewService} from "../../../services/review-service/review.service";
+import {UserService} from "../../../services/user-service/user.service";
 
 @Component({
   selector: 'app-review-form',
   templateUrl: './review-form.component.html',
   styleUrls: ['./review-form.component.css']
 })
-export class ReviewFormComponent {
+export class ReviewFormComponent implements OnInit{
 
   review: Review = {} as Review;
 
@@ -19,7 +20,12 @@ export class ReviewFormComponent {
     rating: new FormControl(1, [Validators.required, Validators.min(1), Validators.max(5)])
   });
 
-  constructor(private reviewService: ReviewService, private router: Router) {
+  constructor(
+    private reviewService: ReviewService,
+    private userService: UserService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
   }
 
   get title() {
@@ -38,7 +44,7 @@ export class ReviewFormComponent {
     if (!this.form.invalid) {
       this.setReview();
       this.reviewService.save(this.review).subscribe(data => console.log(data));
-      this.router.navigate(['/listings']);
+      this.router.navigate(['/listing/' + this.review.listingId]);
     }
   }
 
@@ -47,7 +53,12 @@ export class ReviewFormComponent {
     this.review.comment = <string>this.comment?.value;
     // @ts-ignore
     this.review.rating = <number>this.rating?.value;
+    this.review.isEdited = false;
   }
 
+  ngOnInit() {
+    this.route.params.subscribe(p => this.review.listingId = p['id'])
+    this.review.userId = this.userService.currentUser.id;
+  }
 
 }

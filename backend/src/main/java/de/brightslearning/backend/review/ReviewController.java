@@ -25,6 +25,16 @@ public class ReviewController {
         return reviewService.findById(id);
     }
 
+    @GetMapping("/api/reviews/u/{id}")
+    public List<Review> showReviewForUser(@PathVariable(name = "id") Integer id) {
+        return reviewService.findByUserId(id);
+    }
+
+    @GetMapping("/api/reviews/l/{id}")
+    public List<Review> showReviewForListing(@PathVariable(name = "id") Integer id) {
+        return reviewService.findByListingId(id);
+    }
+
     @PostMapping("/api/reviews")
     public Review postReview(@RequestBody Review newReview){
         return reviewService.save(newReview);

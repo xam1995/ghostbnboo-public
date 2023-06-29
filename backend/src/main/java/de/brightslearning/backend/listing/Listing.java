@@ -8,7 +8,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.antlr.v4.runtime.misc.NotNull;
 import org.hibernate.validator.constraints.URL;
 
 
@@ -18,17 +17,16 @@ import org.hibernate.validator.constraints.URL;
 @AllArgsConstructor
 @Entity
 public class Listing {
-    
+
     @Id
     @GeneratedValue
     private Integer id;
+
     @NotNull
     @Size(max = 100)
-    //@Pattern(regexp = "^[a-zA-Z0-9]+$", message = "Special characters forbidden")
     private String address;
     @NotNull
     @Size(max = 100)
-    //@Pattern(regexp = "^[a-zA-Z0-9]+$", message = "Special characters forbidden")
     private String title;
 
     @Size(max = 1000)
@@ -38,14 +36,11 @@ public class Listing {
     @URL(message = "Not a valid URL")
     private String image;
 
-    @OneToOne
-    @JoinColumn(name = "user_id")
-    private BnbUser user;
+    private Integer userId;
 
     @Min(value = 1)
     @Max(value = 1000000)
     private Integer price;
-
 
     @Override
     public String toString() {
@@ -55,7 +50,7 @@ public class Listing {
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
                 ", image='" + image + '\'' +
-                ", userId=" + user +
+                ", userId=" + userId +
                 ", price=" + price +
                 '}';
     }

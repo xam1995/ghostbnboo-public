@@ -6,25 +6,22 @@ import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
 
 
-
-@Getter //TODO: nur benötigte Getter und Setter
+@Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
 public class BnbUser {
     @Id
-   @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @NotBlank
     @Size(max = 100)
-  //  @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
     private String firstName;
 
     @NotBlank
     @Size(max = 100)
- //   @Pattern(regexp = "[A-Za-z ]+", message = "Invalid name")
     private String lastName;
 
 
@@ -33,30 +30,18 @@ public class BnbUser {
     private String mail;
 
     @NotBlank
-    @Size(min=5, max=20, message = "Password must be between 5 and 20 characters long")
+    @Size(min = 5, max = 20, message = "Password must be between 5 and 20 characters long")
     @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).*$", message = "Password must contain at least one lowercase letter, one uppercase letter, and one digit")
     private String password;
 
     private boolean isHost;
 
-    @Size(max=3000, message = "maximum length = 3000 characters")
+    @Size(max = 3000, message = "maximum length = 3000 characters")
     private String profileText;
 
     @URL(message = "invalid URL")
     private String picture;
 
-
-    //constructor without id
-    public BnbUser(String firstName, String lastName, String mail, String password, boolean isHost, String profileText, String picture) {
-
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.mail = mail;
-        this.password = password;
-        this.isHost = isHost;
-        this.profileText = profileText;
-        this.picture = picture;
-    }
 
     @Override
     public String toString() {

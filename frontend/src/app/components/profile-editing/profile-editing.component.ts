@@ -9,7 +9,7 @@ import {ActivatedRoute, Router} from "@angular/router";
   templateUrl: './profile-editing.component.html',
   styleUrls: ['./profile-editing.component.css']
 })
-export class ProfileEditingComponent implements OnInit{
+export class ProfileEditingComponent implements OnInit {
 
   user: User = {} as User;
   urlPattern = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})([/\\w .-]*)*/?';
@@ -25,7 +25,7 @@ export class ProfileEditingComponent implements OnInit{
     password2: new FormControl('', [Validators.minLength(5), Validators.maxLength(20), Validators.pattern(this.pwPattern)])
   })
 
-  constructor(private  userService: UserService, private router: Router, private activeRoute : ActivatedRoute) {
+  constructor(private userService: UserService, private router: Router, private activeRoute: ActivatedRoute) {
   }
 
   ngOnInit() {
@@ -41,45 +41,44 @@ export class ProfileEditingComponent implements OnInit{
   }
 
 
-  onSubmit(){
-    if(!this.form.invalid){
-     this.updateUserprofile();
-    this.userService.update(this.user).subscribe(data => console.log(data));
+  onSubmit() {
+    if (!this.form.invalid) {
+      this.updateUserprofile();
+      this.userService.update(this.user);
       let userId = 0;
       this.activeRoute.params.subscribe(data => userId = data["id"]);
       this.router.navigate(['/profile', userId]);
     }
-    }
+  }
 
-  private updateUserprofile(){
-      const newFirstName: string = <string>this.firstname?.value;
-    const newLastName:string = <string>this.lastname?.value;
-    const newPassword:string = <string>this.password2?.value;
-    const newProfileText:string = <string>this.profiletext?.value;
-    const newPicture:string = <string>this.pictureurl?.value;
+  private updateUserprofile() {
+    const newFirstName: string = <string>this.firstname?.value;
+    const newLastName: string = <string>this.lastname?.value;
+    const newPassword: string = <string>this.password2?.value;
+    const newProfileText: string = <string>this.profiletext?.value;
+    const newPicture: string = <string>this.pictureurl?.value;
 
 
     this.activeRoute.params.subscribe(data => this.user.id = data["id"]);
 
 
-
-    if(this.firstname?.touched  && !this.firstname.invalid){
-        this.user.firstName = newFirstName
+    if (this.firstname?.touched && !this.firstname.invalid) {
+      this.user.firstName = newFirstName
     }
 
-    if(this.lastname?.touched  && !this.lastname.invalid){
+    if (this.lastname?.touched && !this.lastname.invalid) {
       this.user.lastName = newLastName
     }
 
-    if(this.profiletext?.touched  && !this.profiletext.invalid){
+    if (this.profiletext?.touched && !this.profiletext.invalid) {
       this.user.profileText = newProfileText
     }
 
-    if(this.pictureurl?.touched  && !this.pictureurl.invalid){
+    if (this.pictureurl?.touched && !this.pictureurl.invalid) {
       this.user.picture = newPicture
     }
 
-    if(this.password2?.touched  && !this.password2.invalid){
+    if (this.password2?.touched && !this.password2.invalid) {
       this.user.password = newPassword
     }
 
@@ -87,28 +86,27 @@ export class ProfileEditingComponent implements OnInit{
   }
 
 
-
-  get firstname(){
+  get firstname() {
     return this.form.get('firstname');
   }
 
-  get lastname(){
+  get lastname() {
     return this.form.get('lastname');
   }
 
-  get profiletext(){
+  get profiletext() {
     return this.form.get('profiletext');
   }
 
-  get pictureurl(){
+  get pictureurl() {
     return this.form.get('pictureurl');
   }
 
-  get password1(){
+  get password1() {
     return this.form.get('password1');
   }
 
-  get password2(){
+  get password2() {
     return this.form.get('password2');
   }
 

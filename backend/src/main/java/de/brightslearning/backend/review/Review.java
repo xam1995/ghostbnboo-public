@@ -32,13 +32,11 @@ public class Review {
     @Size(max = 500)
     private String comment;
 
-    @OneToOne
-    @JoinColumn(name = "listing_id")
-    private Listing listing;
+    @NotNull
+    private Integer listingId;
 
-    @OneToOne
-    @JoinColumn(name = "user_id")
-    private BnbUser user;
+    @NotNull
+    private Integer userId;
 
     private Boolean isEdited;
 }

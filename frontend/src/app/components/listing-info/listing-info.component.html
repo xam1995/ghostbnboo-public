@@ -1,11 +1,14 @@
 <h4 class="text-coral">Info</h4>
 <p>{{listing.description}}</p>
 
-<div>
-  <span>
-    🕸 {{listing.price}}
-  </span>
-  <span style="font-weight: bold">
-    night
-  </span>
+<div class="d-flex justify-content-between">
+  <div class="d-flex flex-nowrap">
+    <h5 class="pe-2">
+      🕸 {{listing.price}}
+    </h5>
+    <h5 style="font-weight: bold">
+      night
+    </h5>
+  </div>
+  <button *ngIf="userService.isLoggedIn() && userService.currentUser.id !== listing.userId" routerLink="/chat" class="btn bg-coral">Contact Superghost</button>
 </div>
