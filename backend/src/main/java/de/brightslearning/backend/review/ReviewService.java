@@ -34,12 +34,12 @@ public class ReviewService {
     }
 
     public Review save(Review newReview) {
-        this.reviewDAO.save(newReview);
-        return newReview;
+        return this.reviewDAO.save(newReview);
     }
 
     public Review delete(Integer id) {
+        Review deletedReview = this.reviewDAO.findById(id).orElse(null);
         this.reviewDAO.deleteById(id);
-        return this.reviewDAO.findById(id).orElse(null);
+        return deletedReview;
     }
 }

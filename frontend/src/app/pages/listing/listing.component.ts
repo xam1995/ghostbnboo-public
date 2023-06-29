@@ -21,7 +21,10 @@ export class ListingComponent {
   averageRating: number = 0;
 
   constructor(
-    public userService: UserService
+    private listingService: ListingService,
+    private reviewService: ReviewService,
+    public userService: UserService,
+    private activeRoute: ActivatedRoute
   ) {
   }
 
@@ -35,5 +38,17 @@ export class ListingComponent {
       this.averageRating = 0.0;
     }
   }
+
+  ngOnInit(): void {
+    this.activeRoute.params.subscribe(p => this.listingService.findById(p['id']).subscribe(data => {
+      this.listing = data;
+      this.reviewService.findByListingId(p['id']).subscribe(data => {
+        this.reviews = data;
+        this.calculateAverageRating();
+      });
+      this.userService.findById(this.listing.userId).subscribe(data => this.host = data);
+    }))
+  }
+
 
 }

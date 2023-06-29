@@ -43,7 +43,7 @@ export class ReviewFormComponent implements OnInit{
   onSubmit() {
     if (!this.form.invalid) {
       this.setReview();
-      this.reviewService.save(this.review).subscribe(data => console.log(data));
+      this.reviewService.save(this.review);
       this.router.navigate(['/listing/' + this.review.listingId]);
     }
   }

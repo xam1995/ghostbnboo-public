@@ -15,28 +15,14 @@ export class ListingItemComponent implements OnInit{
 
   reviews: Review[] = [];
 
-  averageRating: number = 0;
-
   constructor(
     private activeRoute: ActivatedRoute,
     private reviewService: ReviewService
   ) {}
 
-  calculateAverageRating() {
-    let sum = 0;
-    for (let review of this.reviews) {
-      sum += review.rating;
-    }
-    this.averageRating = sum / this.reviews.length;
-    if (this.reviews.length < 1) {
-      this.averageRating = 0.0;
-    }
-  }
-
   ngOnInit(): void {
     this.reviewService.findByListingId(this.listing.id).subscribe(data => {
       this.reviews = data;
-      this.calculateAverageRating();
     });
   }
 
