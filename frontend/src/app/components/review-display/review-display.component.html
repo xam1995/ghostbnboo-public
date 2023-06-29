@@ -15,4 +15,5 @@
   <div style="width:300px">
     <p>{{review.comment}}</p>
   </div>
+  <button class="btn btn-outline-danger" (click)="delete()" *ngIf="userService.isLoggedIn() && reviewer.id === userService.currentUser.id">Delete</button>
 </div>

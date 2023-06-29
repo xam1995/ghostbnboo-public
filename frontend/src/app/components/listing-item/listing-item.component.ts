@@ -34,10 +34,10 @@ export class ListingItemComponent implements OnInit{
   }
 
   ngOnInit(): void {
-    this.activeRoute.params.subscribe(p => this.reviewService.findByListingId(p['id']).subscribe(data => {
+    this.reviewService.findByListingId(this.listing.id).subscribe(data => {
       this.reviews = data;
       this.calculateAverageRating();
-    }));
+    });
   }
 
 

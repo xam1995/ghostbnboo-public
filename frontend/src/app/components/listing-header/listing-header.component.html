@@ -1,9 +1,14 @@
 <div class="my-5">
   <div class="d-flex align-items-center justify-content-between">
     <h4 class="card-title text-coral pe-5">{{listing.title}}</h4>
-    <button class="btn btn-outline-danger" routerLink="/listing/edit/{{listing.id}}"
-            *ngIf="listing.userId== userService.currentUser.id">EDIT
-    </button>
+    <div>
+      <button class="btn btn-outline-danger" routerLink="/listing/edit/{{listing.id}}"
+              *ngIf="listing.userId== userService.currentUser.id">EDIT
+      </button>
+      <button class="btn btn-outline-danger" routerLink="/listing/edit/{{listing.id}}"
+              *ngIf="listing.userId== userService.currentUser.id">DELETE
+      </button>
+    </div>
   </div>
   <div class="d-flex">
     <span class="p-3 ps-0">🎃{{averageRating | number:'1.1'}}・{{reviews.length}} reviews</span>

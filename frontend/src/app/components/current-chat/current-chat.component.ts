@@ -13,6 +13,7 @@ export class CurrentChatComponent {
 
   messageOne: Message = {} as Message;
 
+  isTrue = true;
 
 
   sendMessage() {
@@ -38,7 +39,11 @@ export class CurrentChatComponent {
       this.setMessage();
       this.sendMessage();
       this.messageService.save(this.messageOne).subscribe(data => {
-        this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => (this.chat = data2));
+        this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => {
+          this.chat = data2;
+          console.log(data2);
+          console.log(data);
+        });
       });
 
     }

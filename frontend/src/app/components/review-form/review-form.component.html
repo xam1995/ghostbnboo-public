@@ -1,5 +1,6 @@
+<div>
 <h1 class="text-uppercase mb-4 text-center text-coral">Add review</h1>
-<form class="w-100" [formGroup]="form" (ngSubmit)="onSubmit()" class="pb-4 pb-md-0">
+<form class="w-100" [formGroup]="form" (ngSubmit)="onSubmit()" >
   <div class="mb-3">
     <label class="mb-2" for="title">Title:</label>
     <input type="text" id="title" name="title" formControlName = "title" class="form-control bg-secondary border-secondary text-white-50">
@@ -44,3 +45,4 @@
 
   <button type="submit" id="submit" class="btn text-uppercase text-white w-100 bg-coral mt-4">Confirm Haunting</button>
 </form>
+</div>

@@ -4,6 +4,7 @@ import {UserService} from "../../../services/user-service/user.service";
 import {ListingService} from "../../../services/listing-service/listing.service";
 import {User} from "../../../models/user";
 import {Listing} from "../../../models/listing";
+import {ReviewService} from "../../../services/review-service/review.service";
 
 @Component({
   selector: 'app-review-display',
@@ -16,9 +17,16 @@ export class ReviewDisplayComponent implements OnInit{
   reviewer: User = {} as User;
   listing: Listing = {} as Listing;
 
-  constructor(private userService: UserService, private listingService: ListingService) {
+  constructor(
+    public userService: UserService,
+    private listingService: ListingService,
+    private reviewService : ReviewService
+  ) {
   }
 
+  delete() {
+    this.reviewService.delete(this.review.id).subscribe(data => console.log(data));
+  }
   ngOnInit(): void {
     this.userService.findById(this.review.userId).subscribe(data => this.reviewer = data);
     this.listingService.findById(this.review.listingId).subscribe(data => this.listing = data);

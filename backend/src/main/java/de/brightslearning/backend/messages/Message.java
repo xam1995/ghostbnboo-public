@@ -1,7 +1,5 @@
 package de.brightslearning.backend.messages;
 
-import de.brightslearning.backend.listing.Listing;
-import de.brightslearning.backend.user.BnbUser;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -21,19 +19,13 @@ public class Message {
     private Integer id;
 
     @NotNull
-    @OneToOne
-    @JoinColumn(name = "listing_id")
-    private Listing listing;
+    private Integer listingId;
 
     @NotNull
-    @OneToOne
-    @JoinColumn(name = "sender_id")
-    private BnbUser sender;
+    private Integer senderId;
 
     @NotNull
-    @OneToOne
-    @JoinColumn(name = "receiver_id")
-    private BnbUser receiver;
+    private Integer receiverId;
 
     @NotNull
     @Size(max = 1000)
@@ -46,9 +38,9 @@ public class Message {
     public String toString() {
         return "Message{" +
                 "id=" + id +
-                ", listingId=" + listing +
-                ", senderId=" + sender +
-                ", receiverId=" + receiver +
+                ", listingId=" + listingId +
+                ", senderId=" + senderId +
+                ", receiverId=" + receiverId +
                 ", messageText='" + messageText + '\'' +
                 ", timestamp=" + timestamp +
                 '}';

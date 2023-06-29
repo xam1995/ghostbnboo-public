@@ -44,7 +44,7 @@ export class ProfileEditingComponent implements OnInit {
   onSubmit() {
     if (!this.form.invalid) {
       this.updateUserprofile();
-      this.userService.update(this.user);
+      this.userService.update(this.user).subscribe(data => console.log(data));
       let userId = 0;
       this.activeRoute.params.subscribe(data => userId = data["id"]);
       this.router.navigate(['/profile', userId]);
