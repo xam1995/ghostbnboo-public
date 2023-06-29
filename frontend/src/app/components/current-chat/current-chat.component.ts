@@ -3,19 +3,22 @@ import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {Message} from "../../../models/message";
 import {MessageService} from "../../../services/message-service/message.service";
 import {UserService} from "../../../services/user-service/user.service";
-import {ActivatedRoute} from "@angular/router";
+import {User} from "../../../models/user";
 
 @Component({
   selector: 'app-current-chat',
   templateUrl: './current-chat.component.html',
   styleUrls: ['./current-chat.component.css']
 })
-export class CurrentChatComponent implements OnInit{
+export class CurrentChatComponent implements OnInit {
 
   messageOne: Message = {} as Message;
+  receiver : User = {} as User;
 
-  isTrue = true;
   ngOnInit(): void {
+    this.messageOne.listingId = 1;
+    this.messageOne.receiverId = 2;
+    this.userService.findById(this.messageOne.receiverId).subscribe(data => this.receiver = data);
     this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => {
       this.chat = data2;
     });
@@ -44,6 +47,7 @@ export class CurrentChatComponent implements OnInit{
     if (!this.form.invalid) {
       this.setMessage();
       this.sendMessage();
+      this.userService.findById(this.messageOne.receiverId).subscribe(data => this.receiver = data);
       this.messageService.save(this.messageOne).subscribe(data => {
         this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => {
           this.chat = data2;
@@ -58,6 +62,7 @@ export class CurrentChatComponent implements OnInit{
   private setMessage() {
     this.messageOne.messageText = <string>this.message?.value;
     this.messageOne.listingId = 1;
+    // TODO: make listingids dynamic
     this.messageOne.senderId = this.userService.currentUser.id;
     this.messageOne.receiverId = 2;
     this.messageOne.timestamp = Date.now();

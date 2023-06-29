@@ -43,7 +43,7 @@ export class ReviewFormComponent implements OnInit{
   onSubmit() {
     if (!this.form.invalid) {
       this.setReview();
-      this.reviewService.save(this.review);
+      this.reviewService.save(this.review).subscribe(data => console.log(data));
       this.router.navigate(['/listing/' + this.review.listingId]);
     }
   }
@@ -57,7 +57,7 @@ export class ReviewFormComponent implements OnInit{
   }
 
   ngOnInit() {
-    this.route.params.subscribe(p => this.review.listingId = p['id'])
+    this.route.params.subscribe(p => this.review.listingId = Number(p['id']))
     this.review.userId = this.userService.currentUser.id;
   }
 

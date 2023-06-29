@@ -27,11 +27,11 @@ export class ReviewDisplayComponent implements OnInit {
   }
 
   delete() {
-    this.reviewService.delete(this.review.id).subscribe(data => {
-      console.log(data);
-      this.router.navigate(['/listing/'+ data.listingId])
-    });
-
+    if (this.review.listingId !== undefined) {
+      this.reviewService.delete(this.review.id).subscribe(data => {
+        this.router.navigate(['/listings'])
+      });
+    }
   }
 
   ngOnInit(): void {

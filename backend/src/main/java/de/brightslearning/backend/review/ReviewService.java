@@ -24,6 +24,7 @@ public class ReviewService {
     public List<Review> findByUserId(Integer id) {
         return this.reviewDAO.findByUserId(id);
     }
+
     public List<Review> findByListingId(Integer id) {
         return this.reviewDAO.findByListingId(id);
     }
@@ -34,7 +35,8 @@ public class ReviewService {
     }
 
     public Review save(Review newReview) {
-        return this.reviewDAO.save(newReview);
+        this.reviewDAO.save(newReview);
+        return newReview;
     }
 
     public Review delete(Integer id) {
