@@ -4,6 +4,8 @@ import {User} from "../../models/user";
 import {Registration} from "../../models/registration";
 import {Session} from "../../models/session";
 import {Observable} from "rxjs";
+import {Router} from "@angular/router";
+import {CookieService} from "ngx-cookie-service";
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +14,11 @@ export class UserService {
 
   private user: User = {} as User;
 
-  constructor(public http: HttpClient) {
+  constructor(
+    public http: HttpClient,
+    private router: Router,
+    private cookieService: CookieService
+  ) {
   }
 
   get currentUser() {
@@ -33,25 +39,37 @@ export class UserService {
       password: password
     };
     let sessionObservable: Observable<Session> = this.http.post<Session>('api/users/login', login);
-    sessionObservable.subscribe(data => this.user = data.user);
+    sessionObservable.subscribe(data => {
+      this.user = data.user;
+      this.cookieService.set("sessionId", data.id);
+      // @ts-ignore
+      this.cookieService.set("userId", <string>data.user.id);
+      // @ts-ignore
+      this.cookieService.set("expiresAt", <string>data.expiresAt);
+      this.router.navigate(['/loginsuccess']);
+    });
+
     return sessionObservable;
   }
 
   logout() {
-    let sessionId = sessionStorage.getItem('sessionId');
+    let sessionId = this.cookieService.get('sessionId');
 
-    sessionStorage.removeItem('expiresAt');
-    sessionStorage.removeItem('sessionId');
+    this.cookieService.delete('userId');
+    this.cookieService.delete('expiresAt');
+    this.cookieService.delete('sessionId');
 
     return this.http.post<User>('api/users/logout', sessionId);
   }
 
   isLoggedIn() {
-    let tokenExpiresAt = sessionStorage.getItem('expiresAt');
+    let tokenExpiresAt = this.cookieService.get('expiresAt');
 
     let date = new Date(<string>tokenExpiresAt);
     let today = new Date(Date.now());
-
+    if (this.currentUser.id === undefined) {
+      this.findById(Number(this.cookieService.get('userId'))).subscribe(data => this.user = data);
+    }
     return date > today;
 
   }

@@ -12,7 +12,7 @@ import {ActivatedRoute, Router} from "@angular/router";
 export class ProfileEditingComponent implements OnInit {
 
   user: User = {} as User;
-  urlPattern = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})([/\\w .-]*)*/?';
+  urlPattern = /^http/i;
   pwPattern = '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).*$';
   oldPW = '';
 
@@ -47,7 +47,8 @@ export class ProfileEditingComponent implements OnInit {
       this.userService.update(this.user).subscribe(data => console.log(data));
       let userId = 0;
       this.activeRoute.params.subscribe(data => userId = data["id"]);
-      this.router.navigate(['/profile', userId]);
+
+      this.router.navigate(['/profile/' + userId]);
     }
   }
 

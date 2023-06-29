@@ -15,7 +15,7 @@
             <a *ngIf="userService.isLoggedIn()" (click)="userService.logout()" routerLink="/logout" class="dropdown-item">Logout {{userService.currentUser.firstName}}</a>
             <a *ngIf="userService.isLoggedIn()" routerLink="/profile/{{userService.currentUser.id}}" class="dropdown-item"> Profile</a>
             <a *ngIf="userService.isLoggedIn()" routerLink="/chat" class="dropdown-item">Chat</a>
-            <a *ngIf="userService.isLoggedIn() && userService.currentUser.isHost" routerLink="/listing/new" class="dropdown-item">New Listing</a>
+            <a *ngIf="userService.isLoggedIn() && userService.currentUser.host" routerLink="/listing/new" class="dropdown-item">New Listing</a>
           </div>
         </div>
       </div>

@@ -2,8 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {UserService} from "../../../services/user-service/user.service";
 import {Router} from "@angular/router";
-import {Observable} from "rxjs";
-import {Session} from "../../../models/session";
 
 @Component({
   selector: 'app-user-login-form',
@@ -30,15 +28,7 @@ export class UserLoginFormComponent implements OnInit {
   }
 
   onSubmit() {
-    let loginOberservable: Observable<Session> = this.userService.login(this.email?.value, this.password?.value);
-
-    loginOberservable.subscribe(data => {
-      sessionStorage.setItem("sessionId", data.id);
-      // @ts-ignore
-      sessionStorage.setItem("expiresAt", <string>data.expiresAt);
-      this.router.navigate(['/loginsuccess']);
-    });
-
+    this.userService.login(this.email?.value, this.password?.value);
   }
 
   callSpookyAi() {

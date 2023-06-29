@@ -3,8 +3,9 @@ import {Listing} from "../../../models/listing";
 import {User} from "../../../models/user";
 import {Review} from "../../../models/review";
 import {UserService} from "../../../services/user-service/user.service";
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {ReviewService} from "../../../services/review-service/review.service";
+import {ListingService} from "../../../services/listing-service/listing.service";
 
 @Component({
   selector: 'app-listing-header',
@@ -16,12 +17,18 @@ export class ListingHeaderComponent implements OnInit{
   listing: Listing = {} as Listing;
   @Input()
   host: User = {} as User;
-  @Input()
+
   reviews: Review[] = [];
 
   averageRating: number = 0;
 
-  constructor(public userService: UserService, private activeRoute: ActivatedRoute, private reviewService: ReviewService) {
+  constructor(
+    public userService: UserService,
+    private activeRoute: ActivatedRoute,
+    private reviewService: ReviewService,
+    private listingService: ListingService,
+    private router: Router
+  ) {
   }
 
   calculateAverageRating() {
@@ -29,16 +36,26 @@ export class ListingHeaderComponent implements OnInit{
     for (let review of this.reviews) {
       sum += review.rating;
     }
-    this.averageRating = sum / this.reviews.length;
     if (this.reviews.length === 0) {
-      this.averageRating = 0.0;
+      return 0.0;
     }
+    return sum / this.reviews.length;
+  }
+
+  delete() {
+    this.listingService.delete(this.listing.id).subscribe(data => {
+      this.router.navigate(['/listings'])
+    });
   }
 
   ngOnInit(): void {
-      this.reviewService.findByListingId(this.listing.id).subscribe(data => {
+    this.activeRoute.params.subscribe(p => this.listingService.findById(p['id']).subscribe(data => {
+      this.listing = data;
+      this.reviewService.findByListingId(p['id']).subscribe(data => {
         this.reviews = data;
         this.calculateAverageRating();
-    });
+      });
+    }))
   }
+
 }

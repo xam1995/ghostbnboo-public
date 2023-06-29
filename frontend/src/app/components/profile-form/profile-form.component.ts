@@ -9,7 +9,7 @@ import {UserService} from "../../../services/user-service/user.service";
   templateUrl: './profile-form.component.html',
   styleUrls: ['./profile-form.component.css']
 })
-export class ProfileFormComponent implements OnInit{
+export class ProfileFormComponent implements OnInit {
   @Input()
   user: User = {} as User;
 

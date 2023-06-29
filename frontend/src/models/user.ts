@@ -4,7 +4,7 @@ export interface User{
   picture: string;
   firstName: string;
   lastName: string;
-  isHost: boolean;
+  host: boolean;
   profileText: string;
   id: number;
   password: string;

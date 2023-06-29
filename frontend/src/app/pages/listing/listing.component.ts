@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import {Listing} from "../../../models/listing";
 import {ListingService} from "../../../services/listing-service/listing.service";
 import {ActivatedRoute} from "@angular/router";
@@ -12,7 +12,7 @@ import {UserService} from "../../../services/user-service/user.service";
   templateUrl: './listing.component.html',
   styleUrls: ['./listing.component.css']
 })
-export class ListingComponent implements OnInit {
+export class ListingComponent {
 
 
   listing: Listing = {} as Listing;
@@ -21,10 +21,7 @@ export class ListingComponent implements OnInit {
   averageRating: number = 0;
 
   constructor(
-    private listingService: ListingService,
-    private reviewService: ReviewService,
-    public userService: UserService,
-    private activeRoute: ActivatedRoute
+    public userService: UserService
   ) {
   }
 
@@ -37,17 +34,6 @@ export class ListingComponent implements OnInit {
     if (this.reviews.length === 0) {
       this.averageRating = 0.0;
     }
-  }
-
-  ngOnInit(): void {
-    this.activeRoute.params.subscribe(p => this.listingService.findById(p['id']).subscribe(data => {
-      this.listing = data;
-      this.reviewService.findByListingId(p['id']).subscribe(data => {
-        this.reviews = data;
-        this.calculateAverageRating();
-      });
-      this.userService.findById(this.listing.userId).subscribe(data => this.host = data);
-    }))
   }
 
 }
