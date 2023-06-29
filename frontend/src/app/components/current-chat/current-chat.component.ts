@@ -1,20 +1,25 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {Message} from "../../../models/message";
 import {MessageService} from "../../../services/message-service/message.service";
 import {UserService} from "../../../services/user-service/user.service";
+import {ActivatedRoute} from "@angular/router";
 
 @Component({
   selector: 'app-current-chat',
   templateUrl: './current-chat.component.html',
   styleUrls: ['./current-chat.component.css']
 })
-export class CurrentChatComponent {
+export class CurrentChatComponent implements OnInit{
 
   messageOne: Message = {} as Message;
 
   isTrue = true;
-
+  ngOnInit(): void {
+    this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => {
+      this.chat = data2;
+    });
+  }
 
   sendMessage() {
     this.form.reset();
@@ -22,11 +27,12 @@ export class CurrentChatComponent {
 
   chat: Message[] = [];
 
+
   form = new FormGroup({
     message: new FormControl('', [Validators.maxLength(1000)]),
   });
 
-  constructor(private messageService: MessageService, private userService: UserService) {
+  constructor(public messageService: MessageService, public userService: UserService) {
   }
 
   get message() {
@@ -56,4 +62,6 @@ export class CurrentChatComponent {
     this.messageOne.receiverId = 2;
     this.messageOne.timestamp = Date.now();
   }
+
+
 }
