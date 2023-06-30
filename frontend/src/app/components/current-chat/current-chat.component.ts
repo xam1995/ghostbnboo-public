@@ -14,20 +14,6 @@ export class CurrentChatComponent implements OnInit {
 
   messageOne: Message = {} as Message;
   receiver : User = {} as User;
-
-  ngOnInit(): void {
-    this.messageOne.listingId = 1;
-    this.messageOne.receiverId = 2;
-    this.userService.findById(this.messageOne.receiverId).subscribe(data => this.receiver = data);
-    this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => {
-      this.chat = data2;
-    });
-  }
-
-  sendMessage() {
-    this.form.reset();
-  }
-
   chat: Message[] = [];
 
 
@@ -35,7 +21,14 @@ export class CurrentChatComponent implements OnInit {
     message: new FormControl('', [Validators.maxLength(1000)]),
   });
 
-  constructor(public messageService: MessageService, public userService: UserService) {
+  sendMessage() {
+    this.form.reset();
+  }
+
+  constructor(
+    public messageService: MessageService,
+    public userService: UserService
+  ) {
   }
 
   get message() {
@@ -51,8 +44,6 @@ export class CurrentChatComponent implements OnInit {
       this.messageService.save(this.messageOne).subscribe(data => {
         this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => {
           this.chat = data2;
-          console.log(data2);
-          console.log(data);
         });
       });
 
@@ -69,4 +60,12 @@ export class CurrentChatComponent implements OnInit {
   }
 
 
+  ngOnInit(): void {
+    this.messageOne.listingId = this.userService.currentUser.id;
+    this.messageOne.receiverId = 2;
+    this.userService.findById(this.messageOne.receiverId).subscribe(data => this.receiver = data);
+    this.messageService.findbyListingId(this.messageOne.listingId).subscribe(data2 => {
+      this.chat = data2;
+    });
+  }
 }

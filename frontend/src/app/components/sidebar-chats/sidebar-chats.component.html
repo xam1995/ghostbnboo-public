@@ -4,11 +4,21 @@
 <div class="list-group">
   <a class="list-group-item list-group-item-action" aria-current="true">
     <div class="d-flex w-100 justify-content-between">
-      <h5 class="mb-1">Frankenstein</h5>
+      <h5 class="mb-1">{{listing.title}} - {{host.firstName}} - {{listing.address}}</h5>
     </div>
-    <p class="mb-1">Hi Max, are you still unhappy with the place? Because I really don't care...</p>
+    <p class="mb-1"></p>
   </a>
 </div>
+<br>
+<div *ngIf="userService.currentUser.id === 1" class="list-group">
+  <a class="list-group-item list-group-item-action" aria-current="true">
+    <div class="d-flex w-100 justify-content-between">
+      <h5 class="mb-1">Haunted House 2 - {{host.firstName}} - Street 2</h5>
+    </div>
+    <p class="mb-1"></p>
+  </a>
+</div>
+
 
 
 
