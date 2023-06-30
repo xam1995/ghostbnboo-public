@@ -19,7 +19,9 @@ export class ProfileFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.reviewService.findByUserId(this.userService.currentUser.id).subscribe(data => this.reviews = data);
+    if (this.userService.currentUser.id !== undefined) {
+      this.reviewService.findByUserId(this.userService.currentUser.id).subscribe(data => this.reviews = data);
+    }
   }
 
 

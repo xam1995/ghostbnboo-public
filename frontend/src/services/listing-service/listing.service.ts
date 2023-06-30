@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {Listing} from "../../models/listing";
-import {ListingDTO} from "../../models/listingDTO";
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +16,7 @@ export class ListingService {
     return this.http.get<Listing>("/api/listings/"+ id);
   }
 
-  save(listing : ListingDTO) {
+  save(listing : Listing) {
     return this.http.post<Listing>("/api/listings", listing);
   }
 

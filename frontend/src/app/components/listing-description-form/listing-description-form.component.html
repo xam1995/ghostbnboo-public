@@ -49,8 +49,8 @@
     <div *ngIf="image?.touched && image?.invalid" class="alert alert-danger">
       Required.
     </div>
-    <div *ngIf="image?.touched && image?.errors?.['minlength']" class="alert alert-danger">
-      Minimum length is {{image?.errors?.['minlength']?.requiredLength}} characters.
+    <div *ngIf="image?.touched && image?.errors" class="alert alert-danger">
+      {{image?.errors}}
     </div>
   </div>
 

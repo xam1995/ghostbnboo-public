@@ -56,8 +56,8 @@ export class UserService {
     let sessionId = this.cookieService.get('sessionId');
 
     this.cookieService.delete('userId');
-    this.cookieService.delete('expiresAt');
     this.cookieService.delete('sessionId');
+    this.cookieService.delete('expiresAt');
 
     return this.http.post<User>('api/users/logout', sessionId);
   }
@@ -67,7 +67,8 @@ export class UserService {
 
     let date = new Date(<string>tokenExpiresAt);
     let today = new Date(Date.now());
-    if (this.currentUser.id === undefined) {
+
+    if (this.currentUser.id === undefined && this.cookieService.get('userId') !== '') {
       this.findById(Number(this.cookieService.get('userId'))).subscribe(data => this.user = data);
     }
     return date > today;

@@ -6,7 +6,9 @@
     <h4 class="text-coral pe-3">🎃{{averageRating | number:'1.1'}}・{{reviews.length}} reviews</h4>
     <button class="btn btn-outline-warning" *ngIf="userService.isLoggedIn() && listing.userId !== userService.currentUser.id" routerLink="/review/edit/{{listing.id}}">Leave Review</button>
   </div>
-  <div *ngFor="let review of reviews" class="mb-5">
-    <app-review-display [review]="review"></app-review-display>
+  <div class="mb-5 d-flex justify-content-between justify-content-center flex-wrap">
+    <ng-container *ngFor="let review of reviews" class="mb-5">
+      <app-review-display class="col-6" [review]="review"></app-review-display>
+    </ng-container>
   </div>
 </div>

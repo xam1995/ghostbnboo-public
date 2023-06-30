@@ -9,7 +9,7 @@ import {Review} from "../../../models/review";
   templateUrl: './listing-item.component.html',
   styleUrls: ['./listing-item.component.css']
 })
-export class ListingItemComponent implements OnInit{
+export class ListingItemComponent implements OnInit {
   @Input()
   listing: Listing = {} as Listing;
 
@@ -18,12 +18,15 @@ export class ListingItemComponent implements OnInit{
   constructor(
     private activeRoute: ActivatedRoute,
     private reviewService: ReviewService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
-    this.reviewService.findByListingId(this.listing.id).subscribe(data => {
-      this.reviews = data;
-    });
+    if (this.listing.id !== undefined) {
+      this.reviewService.findByListingId(this.listing.id).subscribe(data => {
+        this.reviews = data;
+      });
+    }
   }
 
 

@@ -25,13 +25,17 @@ export class ProfileEditingComponent implements OnInit {
     password2: new FormControl('', [Validators.minLength(5), Validators.maxLength(20), Validators.pattern(this.pwPattern)])
   })
 
-  constructor(private userService: UserService, private router: Router, private activeRoute: ActivatedRoute) {
+  constructor(
+    private userService: UserService,
+    private router: Router,
+    private activeRoute: ActivatedRoute
+  ) {
   }
 
   ngOnInit() {
-    let userId = 0;
-    this.activeRoute.params.subscribe(data => userId = data["id"]);
-    this.userService.findById(userId).subscribe(data => {
+    let userId:number = 0;
+    this.activeRoute.params.subscribe(data => userId = Number(data["id"]));
+    this.userService.findById(Number(userId)).subscribe(data => {
       this.oldPW = data.password;
       this.form.controls['password1'].setValidators([Validators.minLength(5), Validators.maxLength(20), Validators.pattern(this.oldPW)]);
       this.form.controls['password1'].updateValueAndValidity();
@@ -44,11 +48,11 @@ export class ProfileEditingComponent implements OnInit {
   onSubmit() {
     if (!this.form.invalid) {
       this.updateUserprofile();
-      this.userService.update(this.user).subscribe(data => console.log(data));
-      let userId = 0;
-      this.activeRoute.params.subscribe(data => userId = data["id"]);
+      this.userService.update(this.user).subscribe(data => {
+          this.router.navigate(['/profile/' + this.user.id]);
+        }
+      );
 
-      this.router.navigate(['/profile/' + userId]);
     }
   }
 
@@ -60,27 +64,32 @@ export class ProfileEditingComponent implements OnInit {
     const newPicture: string = <string>this.pictureurl?.value;
 
 
-    this.activeRoute.params.subscribe(data => this.user.id = data["id"]);
+    this.activeRoute.params.subscribe(data => this.user.id = Number(data["id"]));
 
 
-    if (this.firstname?.touched && !this.firstname.invalid) {
-      this.user.firstName = newFirstName
+    // @ts-ignore
+    if (!this.firstname?.pristine && !this.firstname.invalid) {
+      this.user.firstName = newFirstName;
     }
 
-    if (this.lastname?.touched && !this.lastname.invalid) {
-      this.user.lastName = newLastName
+    // @ts-ignore
+    if (!this.lastname?.pristine && !this.lastname.invalid) {
+      this.user.lastName = newLastName;
     }
 
-    if (this.profiletext?.touched && !this.profiletext.invalid) {
-      this.user.profileText = newProfileText
+    // @ts-ignore
+    if (!this.profiletext?.pristine && !this.profiletext.invalid) {
+      this.user.profileText = newProfileText;
     }
 
-    if (this.pictureurl?.touched && !this.pictureurl.invalid) {
-      this.user.picture = newPicture
+    // @ts-ignore
+    if (!this.pictureurl?.pristine && !this.pictureurl.invalid) {
+      this.user.picture = newPicture;
     }
 
-    if (this.password2?.touched && !this.password2.invalid) {
-      this.user.password = newPassword
+    // @ts-ignore
+    if (!this.password2?.pristine && !this.password2.invalid) {
+      this.user.password = newPassword;
     }
 
 

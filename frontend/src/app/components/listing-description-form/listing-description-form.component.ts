@@ -4,7 +4,6 @@ import {Listing} from "../../../models/listing";
 import {ListingService} from "../../../services/listing-service/listing.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {UserService} from "../../../services/user-service/user.service";
-import {ListingDTO} from "../../../models/listingDTO";
 
 @Component({
   selector: 'app-listing-description-form',
@@ -14,15 +13,13 @@ import {ListingDTO} from "../../../models/listingDTO";
 export class ListingDescriptionFormComponent implements OnInit {
 
   listing: Listing = {} as Listing;
-  private listingDTO: ListingDTO = {} as ListingDTO;
-
-  header: string = '';
+  urlPattern = /^http/i;
 
   form = new FormGroup({
     title: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]),
     address: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]),
     description: new FormControl('', [Validators.required, Validators.minLength(10), Validators.maxLength(1000)]),
-    pictureUrl: new FormControl('', Validators.required),
+    pictureUrl: new FormControl('', [Validators.required, Validators.pattern(this.urlPattern)]),
     price: new FormControl('', [Validators.required, Validators.minLength(1), Validators.max(100000)])
   });
 
@@ -56,57 +53,55 @@ export class ListingDescriptionFormComponent implements OnInit {
   }
 
   onSubmit() {
-    if (!this.form.invalid || this.form.errors === null) {
-      this.setListing();
-      if (this.listing.id === undefined) {
-        this.listingService.save(this.listingDTO).subscribe(data => this.router.navigate(['/listing/' + data.id]));
-      } else {
-        console.log(this.listing)
-        this.listingService.update(this.listing).subscribe(data => {
-          this.router.navigate(['/listing/' + this.listing.id]);
-        });
-      }
+    this.setListing();
+    console.log(this.listing);
+    if (this.listing.id !== undefined) {
+      this.listingService.update(this.listing).subscribe(data => this.router.navigate(['/listing/' + data.id]));
+    } else if (!this.form.invalid) {
+      this.listingService.save(this.listing).subscribe(data => this.router.navigate(['/listing/' + data.id]));
     }
   }
 
   private setListing() {
-    this.listingDTO.title = <string>this.title?.value;
-    this.listingDTO.address = <string>this.address?.value;
-    this.listingDTO.description = <string>this.description?.value;
+    let newTitle = <string>this.title?.value;
+    let newAddress = <string>this.address?.value;
+    let newDescription = <string>this.description?.value;
     // @ts-ignore
-    this.listingDTO.image = <string>this.image?.value;
+    let newImage = <string>this.image?.value;
     // @ts-ignore
-    this.listingDTO.price = <number>this.price?.value;
-    this.listingDTO.userId = this.userService.currentUser.id;
+    let newPrice = <number>this.price?.value;
 
-
-    if (this.title?.touched && !this.title.invalid) {
-      this.listing.title = this.listingDTO.title;
+    if (this.listing.id === undefined) {
+      this.listing.userId = this.userService.currentUser.id;
     }
 
-    if (this.address?.touched && !this.address.invalid) {
-      this.listing.address = this.listingDTO.address;
-    }
 
-    if (this.description?.touched && !this.description.invalid) {
-      this.listing.description = this.listingDTO.description;
+    // @ts-ignore
+    if (!this.title.pristine && !this.title.invalid) {
+      this.listing.title = newTitle;
     }
-
-    if (this.image?.touched && !this.image.invalid) {
-      this.listing.image = this.listingDTO.image;
+    // @ts-ignore
+    if (!this.address.pristine && !this.address.invalid) {
+      this.listing.address = newAddress;
     }
-
-    if (this.price?.touched && !this.price.invalid) {
-      this.listing.price = this.listingDTO.price;
+    // @ts-ignore
+    if (!this.description.pristine && !this.description.invalid) {
+      this.listing.description = newDescription;
+    }
+    // @ts-ignore
+    if (!this.image.pristine && !this.image.invalid) {
+      this.listing.image = newImage;
+    }
+    // @ts-ignore
+    if (!this.price.pristine && !this.price.invalid) {
+      this.listing.price = newPrice;
     }
 
   }
 
   ngOnInit(): void {
     this.activatedRoute.params.subscribe(p => {
-      if (p['id'] !== undefined) {
-        this.listingService.findById(p['id']).subscribe(data => this.listing = data);
-      }
+      this.listingService.findById(p['id']).subscribe(data => this.listing = data);
     });
   }
 }
