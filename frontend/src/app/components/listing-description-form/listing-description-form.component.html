@@ -49,8 +49,8 @@
     <div *ngIf="image?.touched && image?.invalid" class="alert alert-danger">
       Required.
     </div>
-    <div *ngIf="image?.touched && image?.errors" class="alert alert-danger">
-      {{image?.errors}}
+    <div *ngIf="image?.touched && image?.errors?.['pattern']" class="alert alert-danger">
+      Must be valid URL.
     </div>
   </div>
 
